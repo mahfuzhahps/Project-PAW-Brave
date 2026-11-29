@@ -11,21 +11,25 @@
 <body>
 <div class="app-shell">
     <header class="topbar">
-        <a class="brand" href="{{ route('saved-events') }}" aria-label="BRAVE Beranda">
-            <span class="brand-mark">B</span>
-            <span class="brand-word">BRAVE</span>
+        <a class="brand" href="{{ route('saved-events') }}" aria-label="BRAVE - Brawijaya Event">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="knot-link knot-link-upper"></span>
+                <span class="knot-link knot-link-lower"></span>
+                <span class="knot-connection"></span>
+            </span>
+
+            <span class="brand-lockup">
+                <span class="brand-word">BRAVE</span>
+                <span class="brand-tagline">Brawijaya Event</span>
+            </span>
         </a>
 
-        <div class="topbar-search">
-            <span class="icon">⌕</span>
-            <span>Cari event, komunitas, atau topik...</span>
-            <kbd>⌘ K</kbd>
-        </div>
+        <nav class="top-navigation">
+            <a href="#">Beranda</a>
+            <a href="#">Katalog Event</a>
+        </nav>
 
         <div class="topbar-actions">
-            <button class="icon-button notification" aria-label="Notifikasi">
-                ♧<i></i>
-            </button>
             <span class="topbar-divider"></span>
             <button class="profile-button">
                 <span class="avatar">FA</span>
@@ -39,42 +43,20 @@
     </header>
 
     <aside class="sidebar">
-        <div class="sidebar-glow glow-one"></div>
-        <div class="sidebar-glow glow-two"></div>
+        <a class="side-link" href="#">
+            <span class="side-icon">▦</span>
+            Ringkasan
+        </a>
 
-        <div class="sidebar-label">MENU UTAMA</div>
         <a class="side-link" href="#">
-            <span class="side-icon">▦</span>Dashboard
+            <span class="side-icon">▣</span>
+            Event Saya
         </a>
-        <a class="side-link" href="#">
-            <span class="side-icon">▣</span>Jelajahi Event
-        </a>
-        <a class="side-link" href="#">
-            <span class="side-icon">◷</span>Event Saya
-        </a>
+
         <a class="side-link active" href="{{ route('saved-events') }}">
-            <span class="side-icon">♡</span>Event Tersimpan
+            <span class="side-icon">♡</span>
+            Event Tersimpan
         </a>
-
-        <div class="sidebar-separator"></div>
-
-        <div class="sidebar-label">LAINNYA</div>
-        <a class="side-link" href="#">
-            <span class="side-icon">⚙</span>Pengaturan
-        </a>
-        <a class="side-link" href="#">
-            <span class="side-icon">ⓘ</span>Pusat Bantuan
-        </a>
-
-        <div class="sidebar-bottom">
-            <div class="help-card">
-                <div class="help-icon">✦</div>
-                <b>Butuh bantuan?</b>
-                <p>Temukan jawaban dan panduan penggunaan BRAVE.</p>
-                <a href="#">Kunjungi Pusat Bantuan <span>↗</span></a>
-            </div>
-            <div class="sidebar-version">BRAVE v1.0.0</div>
-        </div>
     </aside>
 
     <main class="main-content">
@@ -82,10 +64,9 @@
         <section id="listView" class="view">
             <div class="page-heading">
                 <div>
-                    <div class="eyebrow">RUANG PERSONAL</div>
                     <h1>Event Tersimpan</h1>
                     <p class="page-subtitle">
-                        Kumpulan event menarik yang ingin kamu ikuti nanti.
+                        Kumpulan event yang kamu simpan agar mudah ditemukan kembali.
                     </p>
                 </div>
                 <div class="heading-decoration">
@@ -101,31 +82,33 @@
                         type="search"
                         placeholder="Cari event tersimpan..."
                     >
-                    <span class="search-shortcut">/</span>
                 </label>
 
                 <select id="categoryFilter" class="filter-select">
-                    <option value="all">Semua Kategori</option>
-                    <option>Workshop</option>
-                    <option>Kompetisi</option>
-                    <option>Seminar</option>
+                    <option value="all">Kategori</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Kompetisi">Kompetisi</option>
+                    <option value="Seminar">Seminar</option>
                 </select>
 
-                <select id="sortFilter" class="filter-select">
-                    <option value="newest">Terbaru disimpan</option>
-                    <option value="oldest">Terlama disimpan</option>
-                    <option value="date">Tanggal event</option>
+                <select id="facultyFilter" class="filter-select">
+                    <option value="all">Fakultas</option>
+                    <option value="FILKOM">FILKOM</option>
+                    <option value="FEB">FEB</option>
+                    <option value="FISIP">FISIP</option>
                 </select>
 
                 <select id="formatFilter" class="filter-select">
-                    <option value="all">Semua Format</option>
-                    <option>Offline</option>
-                    <option>Online</option>
-                    <option>Hybrid</option>
+                    <option value="all">Format &amp; biaya</option>
+                    <option value="Offline">Luring</option>
+                    <option value="Online">Daring</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Gratis">Gratis</option>
+                    <option value="Berbayar">Berbayar</option>
                 </select>
 
                 <span class="saved-count" id="savedCount">
-                    3 event tersimpan
+                    3 tersimpan
                 </span>
             </div>
 
