@@ -73,6 +73,11 @@
             </div>
 
             <div>
+                <dt>Peserta</dt>
+                <dd>{{ $event['audience'] }}</dd>
+            </div>
+
+            <div>
                 <dt>Biaya</dt>
                 <dd>
                     @if ($event['fee_type'] === 'gratis')
