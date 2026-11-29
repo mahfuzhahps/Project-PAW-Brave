@@ -1,468 +1,554 @@
+(() => {
+    'use strict';
 
-document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById('br-register-form');
 
-    const toggleButtons = document.querySelectorAll(
-        "[data-toggle-password]"
-    );
-
-    toggleButtons.forEach(function (button) {
-
-        const targetId = button.dataset.target;
-        const input = document.getElementById(targetId);
-        const icon = button.querySelector("[data-eye-icon]");
-
-        if (!input) return;
-
-        const eyeIcon = icon ? icon.dataset.eyeVisible : null;
-        const eyeOffIcon = icon ? icon.dataset.eyeHidden : null;
-
-        function updatePasswordToggle() {
-            const isVisible = input.type === "text";
-            if (icon) {
-                const nextIcon = isVisible ? eyeOffIcon : eyeIcon;
-                if (nextIcon) {
-                    icon.src = nextIcon;
-                }
-            }
-
-            button.setAttribute(
-                "aria-pressed",
-                String(isVisible)
-            );
-
-            button.setAttribute(
-                "aria-label",
-                isVisible
-                    ? "Sembunyikan password"
-                    : "Tampilkan password"
-            );
-        }
-
-        button.addEventListener("click", function (event) {
-            event.preventDefault();
-            input.type = input.type === "text"
-                ? "password"
-                : "text";
-            updatePasswordToggle();
-        });
-        updatePasswordToggle();
-    });
-
-    const passwordInput = document.getElementById("password");
-    const strengthMeter = document.querySelector(
-        "[data-strength-meter]"
-    );
-    if (passwordInput && strengthMeter) {
-        function calculatePasswordStrength(password) {
-            if (!password) return 0;
-            let score = 0;
-            if (password.length >= 8) score++;
-            if (/[a-zA-Z]/.test(password)) score++;
-            if (/[0-9]/.test(password)) score++;
-            if (
-                password.length >= 12 ||
-                /[^a-zA-Z0-9]/.test(password)
-            ) {
-                score++;
-            }
-            return Math.min(score, 4);
-        }
-
-        function updateStrengthMeter() {
-            const password = passwordInput.value;
-            const strength = calculatePasswordStrength(password);
-            strengthMeter.dataset.level = strength;
-        }
-
-        passwordInput.addEventListener(
-            "input",
-            updateStrengthMeter
-        );
-        updateStrengthMeter();
+    if (!form) {
+        return;
     }
 
-    const form = document.getElementById("register-form");
-    if (!form) return;
-    const fields = {
-        name: document.getElementById("name"),
-        email: document.getElementById("email"),
-        password: document.getElementById("password"),
-        confirmation: document.getElementById(
-            "password_confirmation"
-        )
-    };
+    const fieldNames = ['name', 'email', 'password', 'password_confirmation'];
 
-    const errorElements = {
-        name: document.getElementById("name-error"),
-        email: document.getElementById("email-error"),
-        password: document.getElementById("password-error"),
-        confirmation: document.getElementById(
-            "confirmation-error"
-        )
-    };
-
-    const submitButton = form.querySelector(
-        "[data-submit-button]"
+    const fields = Object.fromEntries(
+        fieldNames.map((fieldName) => [
+            fieldName,
+            document.getElementById(fieldName)
+        ])
     );
 
-    const submitLabel = form.querySelector(
-        "[data-submit-label]"
+    const errorElements = Object.fromEntries(
+        fieldNames.map((fieldName) => [
+            fieldName,
+            document.getElementById(`${fieldName}-error`)
+        ])
     );
 
-    const submitSpinner = form.querySelector(
-        "[data-submit-spinner]"
-    );
+    const alertElement = document.getElementById('register-alert');
+    const submitButton = document.getElementById('register-submit-button');
+    const submitLabel = document.getElementById('submit-button-label');
+    const submitArrow = document.getElementById('submit-button-arrow');
+    const submitSpinner = document.getElementById('submit-button-spinner');
+    const processingMessage = document.getElementById('register-processing-message');
+    const strengthRow = document.getElementById('password-strength');
+    const strengthText = document.getElementById('password-strength-text');
+    const successModal = document.getElementById('success-modal');
+    const successDialog = document.getElementById('success-dialog');
+    const successContinue = document.getElementById('success-continue');
+    const page = document.querySelector('.br-register-page');
 
-    const submitArrow = form.querySelector(
-        "[data-submit-arrow]"
-    );
-
-    const processingMessage = form.querySelector(
-        "[data-processing-message]"
-    );
-
-    const systemError = document.getElementById(
-        "register-system-error"
-    );
-
-    const systemErrorMessage = document.getElementById(
-        "register-system-error-message"
-    );
-
-    const successModal = document.getElementById(
-        "register-success-modal"
-    );
-
-    const successContinue = document.getElementById(
-        "register-success-continue"
-    );
-
-    let submitAttempted = false;
-    let requestInProgress = false;
     const touchedFields = new Set();
+
+    let requestInProgress = false;
+    let registrationComplete = false;
 
     function showFieldError(fieldName, message) {
         const input = fields[fieldName];
         const errorElement = errorElements[fieldName];
-        if (!input || !errorElement) return;
-        errorElement.textContent = message || "";
-        errorElement.hidden 
-        input.classList.toggle(
-            "is-invalid",
-            Boolean(message)
-        );
 
-        if (message) {
-            input.setAttribute(
-                "aria-invalid",
-                "true"
-            );
-        } else {
-            input.removeAttribute("aria-invalid");
-        }
-    }
-
-    function validateField(fieldName) {
-        const input = fields[fieldName];
-        if (!input) return true;
-        const value = input.value;
-        let message = "";
-        switch (fieldName) {
-            case "name":
-                if (!value.trim()) {
-                    message = "Nama lengkap wajib diisi."
-                } else if (value.trim().length > 255) {
-                    message = "Nama lengkap maksimal 255 karakter.";
-                }
-                break;
-
-            case "email":
-                if (!value.trim()) {
-                    message = "Email wajib diisi.";
-                } else if (value.trim().length > 255) {
-                    message = "Email maksimal 255 karakter.";
-                } else if (
-                    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
-                ) {
-                    message = "Masukkan alamat email dengan format yang benar.";
-                }
-                break;
-
-            case "password":
-                if (!value) {
-                    message = "Password wajib diisi.";
-                } else if (value.length < 8) {
-                    message = "Password minimal 8 karakter.";
-                } else if (!/[a-zA-Z]/.test(value)) {
-                    message = "Password wajib mengandung minimal 1 huruf.";
-                } else if (!/[0-9]/.test(value)) {
-                    message = "Password wajib mengandung minimal 1 angka.";
-                }
-                break;
-
-            case "confirmation":
-                if (!value) {
-                    message = "Konfirmasi password wajib diisi.";
-                } else if (
-                    value !== fields.password.value
-                ) {
-                    message = "Konfirmasi password tidak sesuai.";
-                }
-                break;
-        }
-        showFieldError(fieldName, message);
-        return !message;
-    }
-
-    Object.entries(fields).forEach(function ([fieldName, input]) {
-        if (
-            input &&
-            input.getAttribute("aria-invalid") === "true"
-        ) {
-            touchedFields.add(fieldName);
-        }
-    });
-
-    Object.entries(fields).forEach(function ([fieldName, input]) {
-        if (!input) return;
-        input.addEventListener("blur", function () {
-            touchedFields.add(fieldName);
-            validateField(fieldName);
-        });
-
-        input.addEventListener("input", function () {
-            if (
-                touchedFields.has(fieldName) ||
-                submitAttempted
-            ) {
-                validateField(fieldName);
-            }
-
-            if (
-                fieldName === "password" &&
-                (
-                    touchedFields.has("confirmation") ||
-                    submitAttempted
-                )
-            ) {
-                validateField("confirmation");
-            }
-        });
-    });
-
-    function setSubmitState(state) {
-        if (!submitButton || !submitLabel) return;
-        if (state === "processing") {
-            submitButton.disabled = true;
-            submitButton.setAttribute(
-                "aria-busy",
-                "true"
-            );
-
-            submitButton.dataset.state = "processing";
-            submitLabel.textContent = "Memproses...";
-            if (submitSpinner) {
-                submitSpinner.hidden = false;
-            }
-
-            if (submitArrow) {
-                submitArrow.hidden = true;
-            }
-
-            if (processingMessage) {
-                processingMessage.hidden = false;
-            }
-
+        if (!input || !errorElement) {
             return;
         }
 
-        submitButton.disabled = false;
-        submitButton.removeAttribute("aria-busy");
+        const hasError = Boolean(message);
+
+        errorElement.textContent = message || '';
+        errorElement.hidden = !hasError;
+
+        input.classList.toggle('is-invalid', hasError);
+        input.setAttribute('aria-invalid', String(hasError));
+    }
+
+    function showSystemNotification(message) {
+        if (!alertElement) {
+            return;
+        }
+
+        const messageElement = alertElement.querySelector('p');
+
+        if (messageElement) {
+            messageElement.textContent = message;
+        }
+
+        alertElement.hidden = false;
+        alertElement.focus();
+    }
+
+    function clearSystemNotification() {
+        if (alertElement) {
+            alertElement.hidden = true;
+        }
+    }
+
+    function validateName() {
+        const value = fields.name.value.trim();
+
+        if (!value) {
+            return 'Nama lengkap wajib diisi.';
+        }
+
+        if (value.length > 255) {
+            return 'Nama lengkap maksimal 255 karakter.';
+        }
+
+        return '';
+    }
+
+    function validateEmail() {
+        const value = fields.email.value.trim();
+
+        if (!value) {
+            return 'Email wajib diisi.';
+        }
+
+        if (value.length > 255) {
+            return 'Email maksimal 255 karakter.';
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!emailPattern.test(value)) {
+            return 'Masukkan alamat email dengan format yang benar.';
+        }
+
+        return '';
+    }
+
+    function validatePassword() {
+        const value = fields.password.value;
+
+        if (!value) {
+            return 'Password wajib diisi.';
+        }
+
+        if (value.length < 8) {
+            return 'Password minimal 8 karakter.';
+        }
+
+        if (!/[a-zA-Z]/.test(value)) {
+            return 'Password wajib mengandung minimal satu huruf.';
+        }
+
+        if (!/[0-9]/.test(value)) {
+            return 'Password wajib mengandung minimal satu angka.';
+        }
+
+        return '';
+    }
+
+    function validatePasswordConfirmation() {
+        const value = fields.password_confirmation.value;
+
+        if (!value) {
+            return 'Konfirmasi password wajib diisi.';
+        }
+
+        if (value !== fields.password.value) {
+            return 'Konfirmasi password tidak sesuai.';
+        }
+
+        return '';
+    }
+
+    const validators = {
+        name: validateName,
+        email: validateEmail,
+        password: validatePassword,
+        password_confirmation: validatePasswordConfirmation
+    };
+
+    function validateField(fieldName) {
+        const validator = validators[fieldName];
+
+        if (!validator) {
+            return true;
+        }
+
+        const message = validator();
+
+        showFieldError(fieldName, message);
+
+        return !message;
+    }
+
+    function validateAllFields() {
+        let firstInvalidField = null;
+        let isValid = true;
+
+        fieldNames.forEach((fieldName) => {
+            touchedFields.add(fieldName);
+
+            if (!validateField(fieldName)) {
+                isValid = false;
+
+                if (!firstInvalidField) {
+                    firstInvalidField = fields[fieldName];
+                }
+            }
+        });
+
+        if (firstInvalidField) {
+            firstInvalidField.focus();
+            firstInvalidField.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        return isValid;
+    }
+
+    function calculatePasswordStrength(password) {
+        if (!password) {
+            return 0;
+        }
+
+        let score = 0;
+
+        if (password.length >= 8) {
+            score += 1;
+        }
+
+        if (/[a-zA-Z]/.test(password)) {
+            score += 1;
+        }
+
+        if (/[0-9]/.test(password)) {
+            score += 1;
+        }
+
+        if (
+            password.length >= 12 ||
+            /[^a-zA-Z0-9]/.test(password)
+        ) {
+            score += 1;
+        }
+
+        return Math.min(score, 4);
+    }
+
+    function updatePasswordStrength() {
+        if (!strengthRow || !strengthText) {
+            return;
+        }
+
+        const password = fields.password.value;
+        const level = calculatePasswordStrength(password);
+
+        const labels = [
+            'Belum diisi',
+            'Lemah',
+            'Perlu diperkuat',
+            'Cukup',
+            'Kuat'
+        ];
+
+        strengthRow.dataset.level = String(level);
+        strengthRow.setAttribute('aria-valuenow', String(level));
+        strengthRow.setAttribute('aria-valuetext', labels[level]);
+
+        strengthText.textContent = password
+            ? labels[level]
+            : 'Minimal 8 karakter';
+    }
+
+    function setSubmitState(state) {
+        const isProcessing = state === 'processing';
+        const isComplete = state === 'complete';
+
+        submitButton.disabled = isProcessing || isComplete;
         submitButton.dataset.state = state;
-        submitLabel.textContent = state === "retry"
-            ? "Coba Lagi"
-            : "Daftar";
 
-        if (submitSpinner) {
-            submitSpinner.hidden = true;
+        submitButton.setAttribute(
+            'aria-busy',
+            String(isProcessing)
+        );
+
+        submitLabel.textContent = isProcessing
+            ? 'Memproses...'
+            : isComplete
+                ? 'Registrasi berhasil'
+                : 'Buat Akun';
+
+        submitSpinner.hidden = !isProcessing;
+        submitArrow.hidden = isProcessing || isComplete;
+        processingMessage.hidden = !isProcessing;
+    }
+
+    function handlePasswordToggle(button) {
+        const targetId = button.getAttribute('aria-controls');
+        const input = document.getElementById(targetId);
+
+        if (!input) {
+            return;
         }
 
-        if (submitArrow) {
-            submitArrow.hidden = false;
-        }
+        const shouldShowPassword = input.type === 'password';
 
-        if (processingMessage) {
-            processingMessage.hidden = true;
+        input.type = shouldShowPassword ? 'text' : 'password';
+
+        button.setAttribute(
+            'aria-pressed',
+            String(shouldShowPassword)
+        );
+
+        button.setAttribute(
+            'aria-label',
+            shouldShowPassword
+                ? 'Sembunyikan password'
+                : 'Tampilkan password'
+        );
+
+        const eyeIcon = button.querySelector('[data-icon="eye"]');
+        const eyeOffIcon = button.querySelector('[data-icon="eye-off"]');
+
+        if (eyeIcon && eyeOffIcon) {
+            eyeIcon.hidden = shouldShowPassword;
+            eyeOffIcon.hidden = !shouldShowPassword;
         }
     }
 
-    function showSystemError(message) {
-        if (systemErrorMessage && message) {
-            systemErrorMessage.textContent = message;
+    function getFocusableElements() {
+        if (!successDialog) {
+            return [];
         }
 
-        if (systemError) {
-            systemError.hidden = false;
-        }
-        setSubmitState("retry");
+        return Array.from(
+            successDialog.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+        ).filter((element) => {
+            return (
+                !element.hidden &&
+                element.getAttribute('aria-hidden') !== 'true'
+            );
+        });
     }
 
-    function hideSystemError() {
-        if (systemError) {
-            systemError.hidden = true;
+    function handleSuccessModalKeydown(event) {
+        if (successModal.hidden) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            return;
+        }
+
+        if (event.key !== 'Tab') {
+            return;
+        }
+
+        const focusableElements = getFocusableElements();
+
+        if (focusableElements.length === 0) {
+            event.preventDefault();
+            successDialog.focus();
+            return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (
+            event.shiftKey &&
+            document.activeElement === firstElement
+        ) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === lastElement
+        ) {
+            event.preventDefault();
+            firstElement.focus();
         }
     }
 
     function openSuccessModal() {
-        if (!successModal) return;
-        successModal.hidden = false;
-        document.body.classList.add("br-modal-open");
-        if (successContinue) {
-            successContinue.focus();
+        if (
+            !successModal ||
+            !successDialog ||
+            !successContinue
+        ) {
+            window.location.assign('/');
+            return;
         }
+
+        successModal.hidden = false;
+
+        if (page) {
+            page.inert = true;
+            page.setAttribute('aria-hidden', 'true');
+        }
+
+        document.body.classList.add('br-modal-open');
+
+        document.addEventListener(
+            'keydown',
+            handleSuccessModalKeydown
+        );
+
+        successContinue.focus();
     }
 
-    function displayServerValidationErrors(errors) {
-        const keyMap = {
-            name: "name",
-            email: "email",
-            password: "password",
-            password_confirmation: "confirmation"
-        };
+    function handleServerValidationErrors(errors) {
+        let firstInvalidField = null;
+        let firstMessage = '';
 
-        Object.keys(fields).forEach(function (fieldName) {
-            showFieldError(fieldName, "");
-        });
+        fieldNames.forEach((fieldName) => {
+            const messages = errors[fieldName];
 
-        let firstInvalidInput = null;
-        Object.entries(errors || {}).forEach(function ([serverKey, messages]) {
-            const fieldName = keyMap[serverKey];
-            if (!fieldName) return;
-            const message = Array.isArray(messages)
-                ? messages[0]
-                : String(messages);
-            showFieldError(fieldName, message);
-            touchedFields.add(fieldName);
+            if (
+                Array.isArray(messages) &&
+                messages.length > 0
+            ) {
+                const message = messages[0];
 
-            if (!firstInvalidInput) {
-                firstInvalidInput = fields[fieldName];
+                showFieldError(fieldName, message);
+                touchedFields.add(fieldName);
+
+                if (!firstInvalidField) {
+                    firstInvalidField = fields[fieldName];
+                    firstMessage = message;
+                }
+            } else {
+                showFieldError(fieldName, '');
             }
         });
 
-        if (firstInvalidInput) {
-            firstInvalidInput.focus();
+        showSystemNotification(
+            firstMessage ||
+            'Periksa kembali data yang kamu masukkan.'
+        );
+
+        if (firstInvalidField) {
+            firstInvalidField.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
         }
-        return Boolean(firstInvalidInput);
     }
 
-    async function submitRegistration() {
-        if (requestInProgress) return;
-        requestInProgress = true;
-        hideSystemError();
-        setSubmitState("processing");
+    Object.values(fields).forEach((input) => {
+        if (!input) {
+            return;
+        }
 
-        const csrfToken = document.querySelector(
-            'meta[name="csrf-token"]'
-        )?.content;
+        input.addEventListener('input', () => {
+            clearSystemNotification();
+
+            const fieldName = input.name;
+
+            if (touchedFields.has(fieldName)) {
+                validateField(fieldName);
+            }
+
+            if (fieldName === 'password') {
+                updatePasswordStrength();
+
+                if (touchedFields.has('password_confirmation')) {
+                    validateField('password_confirmation');
+                }
+            }
+        });
+
+        input.addEventListener('blur', () => {
+            touchedFields.add(input.name);
+            validateField(input.name);
+        });
+    });
+
+    document.querySelectorAll('.br-password-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+            handlePasswordToggle(button);
+        });
+    });
+
+    updatePasswordStrength();
+
+    fieldNames.forEach((fieldName) => {
+        const errorElement = errorElements[fieldName];
+
+        if (errorElement && !errorElement.hidden) {
+            touchedFields.add(fieldName);
+        }
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (requestInProgress || registrationComplete) {
+            return;
+        }
+
+        clearSystemNotification();
+
+        if (!validateAllFields()) {
+            showSystemNotification(
+                'Periksa kembali data yang masih belum sesuai.'
+            );
+            return;
+        }
+
+        requestInProgress = true;
+        setSubmitState('processing');
 
         try {
             const response = await fetch(form.action, {
-                method: "POST",
-                credentials: "same-origin",
+                method: 'POST',
+                body: new FormData(form),
                 headers: {
-                    "Accept": "application/json",
-                    "X-Requested-With": "XMLHttpRequest",
-                    "X-CSRF-TOKEN": csrfToken || ""
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
                 },
-                body: new FormData(form)
+                credentials: 'same-origin'
             });
 
-            let responseData = null;
-            try {
-                responseData = await response.json();
-            } catch (parseError) {
-                responseData = null;
-            }
+            const responseData = await response.json().catch(() => ({}));
 
             if (response.status === 422) {
-                const hasFieldErrors = displayServerValidationErrors(
-                    responseData?.errors || {}
+                handleServerValidationErrors(
+                    responseData.errors || {}
                 );
 
-                if (!hasFieldErrors) {
-                    showSystemError(
-                        "Data belum dapat diproses. Periksa kembali isian Anda dan coba lagi."
-                    );
-                } else {
-                    hideSystemError();
-                    setSubmitState("default");
-                }
+                setSubmitState('idle');
                 return;
             }
 
-            if (!response.ok) {
-                throw new Error(
-                    `Registration request failed with status ${response.status}`
+            if (response.status === 419) {
+                showSystemNotification(
+                    'Sesi formulir telah berakhir. Muat ulang halaman dan coba kembali.'
                 );
-            }
 
-            if (responseData?.success === true) {
-                setSubmitState("default");
-                hideSystemError();
-                openSuccessModal();
+                setSubmitState('idle');
                 return;
             }
 
-            throw new Error(
-                "The server response did not confirm registration success."
-            );
+            if (
+                !response.ok ||
+                responseData.success !== true
+            ) {
+                showSystemNotification(
+                    responseData.message ||
+                    'Registrasi belum berhasil. Silakan coba kembali.'
+                );
 
+                setSubmitState('idle');
+                return;
+            }
+
+            registrationComplete = true;
+
+            setSubmitState('complete');
+            openSuccessModal();
         } catch (error) {
-
-            console.error(
-                "BRAVE registration error:",
-                error
+            showSystemNotification(
+                'Tidak dapat terhubung ke server. Periksa koneksi internet dan coba kembali.'
             );
 
-            showSystemError(
-                "Pendaftaran belum berhasil. Terjadi gangguan pada sistem. Silakan coba lagi."
-            );
-
+            setSubmitState('idle');
         } finally {
             requestInProgress = false;
         }
-    }
-
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        if (requestInProgress) return;
-        submitAttempted = true;
-
-        const validationOrder = [
-            "name",
-            "email",
-            "password",
-            "confirmation"
-        ];
-
-        let firstInvalidInput = null;
-        validationOrder.forEach(function (fieldName) {
-            const isValid = validateField(fieldName);
-            touchedFields.add(fieldName);
-
-            if (
-                !isValid &&
-                !firstInvalidInput
-            ) {
-
-                firstInvalidInput = fields[fieldName];
-            }
-        });
-
-        if (firstInvalidInput) {
-            firstInvalidInput.focus();
-            return;
-        }
-        submitRegistration();
     });
-});
+})();

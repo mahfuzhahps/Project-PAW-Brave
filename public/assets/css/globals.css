@@ -1,19 +1,11 @@
-
-/* =========================================================
-   BRAVE — GLOBAL STYLES
-   Base reset, typography and accessibility
-========================================================= */
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
-/* Box sizing */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-/* Document */
 html {
     width: 100%;
     min-height: 100%;
@@ -27,19 +19,15 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-
-    font-family: var(--font-family);
-    font-size: var(--font-size-base);
+    font-family: var(--font-family, "Inter", Helvetica, sans-serif);
+    font-size: var(--font-size-base, 14px);
     line-height: 1.5;
-
-    color: var(--color-text-primary);
-    background: var(--color-white);
-
+    color: var(--color-text-primary, #172033);
+    background: var(--color-white, #FFFFFF);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Form elements */
 button,
 input,
 textarea,
@@ -53,24 +41,22 @@ button {
 }
 
 input,
-textarea {
+textarea,
+select {
     min-width: 0;
 }
 
-/* Links */
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* Images */
 img,
 svg {
     display: block;
     max-width: 100%;
 }
 
-/* Headings and text */
 h1,
 h2,
 h3,
@@ -79,22 +65,19 @@ p {
     margin: 0;
 }
 
-/* Accessibility */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-primary, #2F6DAE);
     outline-offset: 3px;
 }
 
-/* Hidden content */
 [hidden] {
     display: none !important;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

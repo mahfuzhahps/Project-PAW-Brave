@@ -19,7 +19,6 @@ class RegisterController extends Controller
                 'string',
                 'max:255',
             ],
-
             'email' => [
                 'required',
                 'string',
@@ -27,27 +26,33 @@ class RegisterController extends Controller
                 'max:255',
                 'unique:users,email',
             ],
-
             'password' => [
                 'required',
                 'string',
-                'min:8',
-                'same:password_confirmation',
                 Password::min(8)->letters()->numbers(),
             ],
-
             'password_confirmation' => [
                 'required',
                 'string',
+                'same:password',
             ],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
+            'name.string' => 'Nama lengkap harus berupa teks.',
+            'name.max' => 'Nama lengkap maksimal 255 karakter.',
             'email.required' => 'Email wajib diisi.',
+            'email.string' => 'Email harus berupa teks.',
             'email.email' => 'Masukkan alamat email dengan format yang benar.',
+            'email.max' => 'Email maksimal 255 karakter.',
             'email.unique' => 'Email sudah terdaftar. Gunakan email lain.',
             'password.required' => 'Password wajib diisi.',
-            'password.same' => 'Konfirmasi password tidak sesuai.',
+            'password.string' => 'Password harus berupa teks.',
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.letters' => 'Password wajib mengandung minimal satu huruf.',
+            'password.numbers' => 'Password wajib mengandung minimal satu angka.',
             'password_confirmation.required' => 'Konfirmasi password wajib diisi.',
+            'password_confirmation.string' => 'Konfirmasi password harus berupa teks.',
+            'password_confirmation.same' => 'Konfirmasi password tidak sesuai.',
         ]);
 
         $user = User::create([
@@ -57,12 +62,17 @@ class RegisterController extends Controller
         ]);
 
         Auth::login($user);
-
         $request->session()->regenerate();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Registrasi berhasil.',
-        ], 201);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Registrasi berhasil.',
+            ], 201);
+        }
+
+        return redirect()
+            ->route('home')
+            ->with('status', 'Registrasi berhasil. Selamat datang di BRAVE.');
     }
 }
