@@ -73,6 +73,35 @@
             </div>
 
             <div>
+                @if ($event['format'] === 'daring')
+                    <dt>Platform pelaksanaan</dt>
+                    <dd>
+                        {{ $event['platform'] ?? 'Platform belum dicantumkan' }}
+                    </dd>
+
+                @elseif ($event['format'] === 'hybrid')
+                    <dt>Lokasi dan platform</dt>
+                    <dd>
+                        <div>
+                            Luring:
+                            {{ $event['location'] ?? 'Lokasi belum dicantumkan' }}
+                        </div>
+
+                        <div>
+                            Daring:
+                            {{ $event['platform'] ?? 'Platform belum dicantumkan' }}
+                        </div>
+                    </dd>
+
+                @else
+                    <dt>Lokasi pelaksanaan</dt>
+                    <dd>
+                        {{ $event['location'] ?? 'Lokasi belum dicantumkan' }}
+                    </dd>
+                @endif
+            </div>
+
+            <div>
                 <dt>Peserta</dt>
                 <dd>{{ $event['audience'] }}</dd>
             </div>
