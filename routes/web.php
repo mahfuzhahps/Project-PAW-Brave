@@ -1,9 +1,12 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\SettingsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,3 +46,19 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/profile', [AccountController::class, 'show'])
+        ->name('profile.show');
+
+    Route::get('/settings', [SettingsController::class, 'show'])
+        ->name('settings.show');
+
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])
+        ->middleware('throttle:5,1')
+        ->name('settings.password.update');
+
+    Route::delete('/settings/account', [SettingsController::class, 'destroy'])
+        ->middleware('throttle:3,1')
+        ->name('settings.account.destroy');
+});
