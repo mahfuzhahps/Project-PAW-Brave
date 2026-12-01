@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -63,7 +64,9 @@
                             <span class="br-pass-title">Satu akun untuk aktivitas kampus</span>
                         </div>
                     </div>
+
                     <div class="br-pass-divider"></div>
+
                     <div class="br-pass-stats">
                         <div class="br-stat-card">
                             <span class="br-stat-number">01</span>
@@ -118,191 +121,226 @@
                     </div>
 
                     <header class="br-form-header">
-                        <h2>Daftar Akun</h2>
-                        <p>Buat akun BRAVE untuk mulai menjelajahi dan mengelola kegiatan kampus.</p>
+                        @auth
+                            <h2>Akun Sedang Aktif</h2>
+                            <p>Kamu sudah masuk ke BRAVE. Keluar terlebih dahulu jika ingin menggunakan akun lain.</p>
+                        @else
+                            <h2>Daftar Akun</h2>
+                            <p>Buat akun BRAVE untuk mulai menjelajahi dan mengelola kegiatan kampus.</p>
+                        @endauth
                     </header>
 
-                    <form
-                        class="br-register-form"
-                        id="br-register-form"
-                        action="{{ route('register.store') }}"
-                        method="POST"
-                        novalidate
-                    >
-                        @csrf
-
-                        <div class="br-form-fields">
-                            <div class="br-field">
-                                <label class="br-field-label" for="name">Nama Lengkap <span aria-hidden="true">*</span></label>
-                                <div class="br-input-wrap">
-                                    <span class="br-input-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                            <circle cx="12" cy="8" r="3.5"></circle>
-                                            <path d="M5 20c.7-3.2 3.1-5 7-5s6.3 1.8 7 5"></path>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        class="br-input"
-                                        id="name"
-                                        name="name"
-                                        type="text"
-                                        placeholder="Masukkan nama lengkap"
-                                        value="{{ old('name') }}"
-                                        autocomplete="name"
-                                        maxlength="255"
-                                        required
-                                        aria-required="true"
-                                        aria-describedby="name-error"
-                                        @if ($errors->has('name')) aria-invalid="true" @else aria-invalid="false" @endif
-                                    >
-                                </div>
-                                <p class="br-field-error" id="name-error" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</p>
-                            </div>
-
-                            <div class="br-field">
-                                <label class="br-field-label" for="email">Alamat Email <span aria-hidden="true">*</span></label>
-                                <div class="br-input-wrap">
-                                    <span class="br-input-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
-                                            <path d="m4.5 7 7.5 6 7.5-6"></path>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        class="br-input"
-                                        id="email"
-                                        name="email"
-                                        type="email"
-                                        placeholder="nama@email.com"
-                                        value="{{ old('email') }}"
-                                        autocomplete="email"
-                                        inputmode="email"
-                                        autocapitalize="none"
-                                        spellcheck="false"
-                                        maxlength="255"
-                                        required
-                                        aria-required="true"
-                                        aria-describedby="email-hint email-error"
-                                        @if ($errors->has('email')) aria-invalid="true" @else aria-invalid="false" @endif
-                                    >
-                                </div>
-                                <p class="br-email-hint" id="email-hint">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9"></circle>
-                                        <path d="M12 11v5M12 8h.01"></path>
-                                    </svg>
-                                    Gunakan email aktif yang dapat kamu akses.
-                                </p>
-                                <p class="br-field-error" id="email-error" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</p>
-                            </div>
-
-                            <div class="br-field">
-                                <label class="br-field-label" for="password">Password <span aria-hidden="true">*</span></label>
-                                <div class="br-input-wrap">
-                                    <span class="br-input-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
-                                            <path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5"></path>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        class="br-input br-password-input"
-                                        id="password"
-                                        name="password"
-                                        type="password"
-                                        placeholder="Buat password"
-                                        autocomplete="new-password"
-                                        minlength="8"
-                                        required
-                                        aria-required="true"
-                                        aria-describedby="password-strength password-error"
-                                        @if ($errors->has('password')) aria-invalid="true" @else aria-invalid="false" @endif
-                                    >
-                                    <button
-                                        class="br-password-toggle"
-                                        type="button"
-                                        aria-label="Tampilkan password"
-                                        aria-controls="password"
-                                        aria-pressed="false"
-                                    >
-                                        <svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
-                                            <circle cx="12" cy="12" r="2.5"></circle>
-                                        </svg>
-                                        <svg data-icon="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-                                            <path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.5 15.5 0 0 1-3 3.6M6.2 6.3C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.3-.2 3.3-.6"></path>
-                                            <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <div class="br-strength-row" id="password-strength" data-level="0" role="meter" aria-label="Kekuatan password" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Belum diisi">
-                                    <div class="br-strength-bars" aria-hidden="true">
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                    </div>
-                                    <span class="br-strength-text" id="password-strength-text">Minimal 8 karakter</span>
-                                </div>
-                                <p class="br-field-error" id="password-error" @if (!$errors->has('password')) hidden @endif>{{ $errors->first('password') }}</p>
-                            </div>
-
-                            <div class="br-field">
-                                <label class="br-field-label" for="password_confirmation">Konfirmasi Password <span aria-hidden="true">*</span></label>
-                                <div class="br-input-wrap">
-                                    <span class="br-input-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
-                                            <path d="M8 10V7.5a4 4 0 0 1 8 0V10M9.5 15l1.7 1.7 3.5-3.7"></path>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        class="br-input br-password-input"
-                                        id="password_confirmation"
-                                        name="password_confirmation"
-                                        type="password"
-                                        placeholder="Ulangi password"
-                                        autocomplete="new-password"
-                                        required
-                                        aria-required="true"
-                                        aria-describedby="password_confirmation-error"
-                                        @if ($errors->has('password_confirmation')) aria-invalid="true" @else aria-invalid="false" @endif
-                                    >
-                                    <button
-                                        class="br-password-toggle"
-                                        type="button"
-                                        aria-label="Tampilkan password"
-                                        aria-controls="password_confirmation"
-                                        aria-pressed="false"
-                                    >
-                                        <svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
-                                            <circle cx="12" cy="12" r="2.5"></circle>
-                                        </svg>
-                                        <svg data-icon="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-                                            <path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.5 15.5 0 0 1-3 3.6M6.2 6.3C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.3-.2 3.3-.6"></path>
-                                            <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <p class="br-field-error" id="password_confirmation-error" @if (!$errors->has('password_confirmation')) hidden @endif>{{ $errors->first('password_confirmation') }}</p>
-                            </div>
+                    @auth
+                        <div class="br-system-notification" role="status">
+                            <p>
+                                Kamu sedang masuk sebagai
+                                <strong>{{ auth()->user()->name }}</strong>
+                                ({{ auth()->user()->email }}).
+                            </p>
                         </div>
 
-                        <button class="br-submit-button" id="register-submit-button" type="submit" data-state="idle">
-                            <span class="br-loading-spinner" id="submit-button-spinner" aria-hidden="true" hidden></span>
-                            <span id="submit-button-label">Buat Akun</span>
-                            <svg id="submit-button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12h14M13 6l6 6-6 6"></path>
-                            </svg>
-                        </button>
-                        <p class="br-processing-message" id="register-processing-message" aria-live="polite" hidden>Data sedang diproses. Jangan tutup halaman ini.</p>
-                    </form>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="br-submit-button">
+                                Logout
+                            </button>
+                        </form>
+                    @endauth
 
-                    <div class="br-login-link">
-                        <span>Sudah memiliki akun?</span>
-                        <a class="br-login-text" href="{{ url('/login') }}">Masuk</a>
-                    </div>
+                    @guest
+                        <form
+                            class="br-register-form"
+                            id="br-register-form"
+                            action="{{ route('register.store') }}"
+                            method="POST"
+                            novalidate
+                        >
+                            @csrf
+
+                            <div class="br-form-fields">
+                                <div class="br-field">
+                                    <label class="br-field-label" for="name">
+                                        Nama Lengkap <span aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="br-input-wrap">
+                                        <span class="br-input-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="8" r="3.5"></circle>
+                                                <path d="M5 20c.7-3.2 3.1-5 7-5s6.3 1.8 7 5"></path>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            class="br-input"
+                                            id="name"
+                                            name="name"
+                                            type="text"
+                                            placeholder="Masukkan nama lengkap"
+                                            value="{{ old('name') }}"
+                                            autocomplete="name"
+                                            maxlength="255"
+                                            required
+                                            aria-required="true"
+                                            aria-describedby="name-error"
+                                            @if ($errors->has('name')) aria-invalid="true" @else aria-invalid="false" @endif
+                                        >
+                                    </div>
+                                    <p class="br-field-error" id="name-error" @if (!$errors->has('name')) hidden @endif>{{ $errors->first('name') }}</p>
+                                </div>
+
+                                <div class="br-field">
+                                    <label class="br-field-label" for="email">
+                                        Alamat Email <span aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="br-input-wrap">
+                                        <span class="br-input-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                                                <path d="m4.5 7 7.5 6 7.5-6"></path>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            class="br-input"
+                                            id="email"
+                                            name="email"
+                                            type="email"
+                                            placeholder="nama@email.com"
+                                            value="{{ old('email') }}"
+                                            autocomplete="email"
+                                            inputmode="email"
+                                            autocapitalize="none"
+                                            spellcheck="false"
+                                            maxlength="255"
+                                            required
+                                            aria-required="true"
+                                            aria-describedby="email-hint email-error"
+                                            @if ($errors->has('email')) aria-invalid="true" @else aria-invalid="false" @endif
+                                        >
+                                    </div>
+                                    <p class="br-email-hint" id="email-hint">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <path d="M12 11v5M12 8h.01"></path>
+                                        </svg>
+                                        Gunakan email aktif yang dapat kamu akses.
+                                    </p>
+                                    <p class="br-field-error" id="email-error" @if (!$errors->has('email')) hidden @endif>{{ $errors->first('email') }}</p>
+                                </div>
+
+                                <div class="br-field">
+                                    <label class="br-field-label" for="password">
+                                        Password <span aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="br-input-wrap">
+                                        <span class="br-input-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
+                                                <path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5"></path>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            class="br-input br-password-input"
+                                            id="password"
+                                            name="password"
+                                            type="password"
+                                            placeholder="Buat password"
+                                            autocomplete="new-password"
+                                            minlength="8"
+                                            required
+                                            aria-required="true"
+                                            aria-describedby="password-strength password-error"
+                                            @if ($errors->has('password')) aria-invalid="true" @else aria-invalid="false" @endif
+                                        >
+                                        <button
+                                            class="br-password-toggle"
+                                            type="button"
+                                            aria-label="Tampilkan password"
+                                            aria-controls="password"
+                                            aria-pressed="false"
+                                        >
+                                            <svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
+                                                <circle cx="12" cy="12" r="2.5"></circle>
+                                            </svg>
+                                            <svg data-icon="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                                <path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.5 15.5 0 0 1-3 3.6M6.2 6.3C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.3-.2 3.3-.6"></path>
+                                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="br-strength-row" id="password-strength" data-level="0" role="meter" aria-label="Kekuatan password" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Belum diisi">
+                                        <div class="br-strength-bars" aria-hidden="true">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                        <span class="br-strength-text" id="password-strength-text">Minimal 8 karakter</span>
+                                    </div>
+                                    <p class="br-field-error" id="password-error" @if (!$errors->has('password')) hidden @endif>{{ $errors->first('password') }}</p>
+                                </div>
+
+                                <div class="br-field">
+                                    <label class="br-field-label" for="password_confirmation">
+                                        Konfirmasi Password <span aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="br-input-wrap">
+                                        <span class="br-input-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
+                                                <path d="M8 10V7.5a4 4 0 0 1 8 0V10M9.5 15l1.7 1.7 3.5-3.7"></path>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            class="br-input br-password-input"
+                                            id="password_confirmation"
+                                            name="password_confirmation"
+                                            type="password"
+                                            placeholder="Ulangi password"
+                                            autocomplete="new-password"
+                                            required
+                                            aria-required="true"
+                                            aria-describedby="password_confirmation-error"
+                                            @if ($errors->has('password_confirmation')) aria-invalid="true" @else aria-invalid="false" @endif
+                                        >
+                                        <button
+                                            class="br-password-toggle"
+                                            type="button"
+                                            aria-label="Tampilkan password"
+                                            aria-controls="password_confirmation"
+                                            aria-pressed="false"
+                                        >
+                                            <svg data-icon="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path>
+                                                <circle cx="12" cy="12" r="2.5"></circle>
+                                            </svg>
+                                            <svg data-icon="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                                <path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.5 15.5 0 0 1-3 3.6M6.2 6.3C3.8 7.8 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.3-.2 3.3-.6"></path>
+                                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <p class="br-field-error" id="password_confirmation-error" @if (!$errors->has('password_confirmation')) hidden @endif>{{ $errors->first('password_confirmation') }}</p>
+                                </div>
+                            </div>
+
+                            <button class="br-submit-button" id="register-submit-button" type="submit" data-state="idle">
+                                <span class="br-loading-spinner" id="submit-button-spinner" aria-hidden="true" hidden></span>
+                                <span id="submit-button-label">Buat Akun</span>
+                                <svg id="submit-button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+
+                            <p class="br-processing-message" id="register-processing-message" aria-live="polite" hidden>
+                                Data sedang diproses. Jangan tutup halaman ini.
+                            </p>
+                        </form>
+
+                        <div class="br-login-link">
+                            <span>Sudah memiliki akun?</span>
+                            <a class="br-login-text" href="{{ url('/login') }}">Masuk</a>
+                        </div>
+                    @endguest
                 </div>
             </div>
 
