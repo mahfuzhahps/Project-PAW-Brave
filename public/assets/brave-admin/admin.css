@@ -224,3 +224,44 @@
         grid-template-columns: 1fr;
     }
 }
+
+.brave-admin .admin-detail-grid .admin-detail-wide {
+    grid-column: 1 / -1;
+}
+
+.brave-admin .admin-detail-grid .admin-detail-description {
+    font-weight: 400;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.brave-admin .admin-detail-link {
+    color: #2f6dae;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.brave-admin .admin-detail-link:focus-visible {
+    outline: 2px solid #2f6dae;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.brave-admin .admin-detail-grid .admin-detail-help {
+    margin-top: 6px;
+    color: #526682;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.brave-admin .admin-detail-rejection {
+    padding: 16px;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    background: #fff1f2;
+}
+
+.brave-admin .admin-detail-rejection dt {
+    color: #9f1239;
+    font-weight: 600;
+}

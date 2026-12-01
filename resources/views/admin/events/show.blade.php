@@ -8,6 +8,16 @@
             \Carbon\Carbon::parse($tanggal)
                 ->locale('id')
                 ->translatedFormat('j F Y');
+
+        $requiresRegistration = (bool) ($event['requires_registration'] ?? false);
+        $registrationUrl = trim((string) ($event['registration_url'] ?? ''));
+
+        $registrationUrlValid = filter_var($registrationUrl, FILTER_VALIDATE_URL) !== false
+            && in_array(
+                strtolower((string) parse_url($registrationUrl, PHP_URL_SCHEME)),
+                ['http', 'https'],
+                true
+            );
     @endphp
 
     <a class="admin-detail-back"
@@ -116,6 +126,51 @@
                     @endif
                 </dd>
             </div>
+
+            <div>
+                <dt>Tautan registrasi</dt>
+
+                <dd>
+                    @if (!$requiresRegistration)
+                        Tidak perlu mendaftar.
+
+                    @elseif ($registrationUrlValid)
+                        <a class="admin-detail-link"
+                           href="{{ $registrationUrl }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Buka tautan registrasi (tab baru)
+                        </a>
+
+                    @elseif ($registrationUrl === '')
+                        Tautan registrasi belum dicantumkan.
+
+                    @else
+                        Tautan registrasi belum valid.
+                    @endif
+                </dd>
+
+                @if ($requiresRegistration && !empty($event['registration_deadline']))
+                    <dd class="admin-detail-help">
+                        Batas pendaftaran:
+                        {{ $formatTanggal($event['registration_deadline']) }}
+                    </dd>
+                @endif
+            </div>
+
+            <div class="admin-detail-wide">
+                <dt>Deskripsi</dt>
+                <dd class="admin-detail-description">{{ $event['description'] ?? 'Deskripsi belum dicantumkan.' }}</dd>
+            </div>
+
+            @if (strtolower($event['status']) === 'rejected')
+                <div class="admin-detail-wide admin-detail-rejection">
+                    <dt>Alasan penolakan</dt>
+                    <dd>
+                        {{ $event['rejection_reason'] ?? 'Alasan penolakan belum dicantumkan.' }}
+                    </dd>
+                </div>
+            @endif
         </dl>
     </section>
 @endsection
