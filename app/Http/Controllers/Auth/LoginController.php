@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
@@ -49,9 +50,16 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
+        $user = Auth::user();
+
+        $defaultRedirect = $user->role === 'admin'
+            && Route::has('admin.dashboard')
+                ? route('admin.dashboard')
+                : route('home');
+
         $redirectUrl = $request->session()->pull(
             'url.intended',
-            route('home')
+            $defaultRedirect
         );
 
         if ($request->expectsJson()) {
