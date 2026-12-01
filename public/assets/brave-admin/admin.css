@@ -323,3 +323,90 @@
     .brave-admin .admin-session-row > :first-child { grid-column: 1 / -1; }
     .brave-admin .admin-login-card { padding: 24px; }
 }
+
+.brave-admin a.admin-button.admin-button-primary,
+.brave-admin a.admin-button.admin-button-primary:visited,
+.brave-admin a.admin-button.admin-button-primary span,
+.brave-admin a.admin-button.admin-button-primary .brave-icon {
+    color: #ffffff;
+}
+
+.brave-admin .admin-confirm-dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    background: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.brave-admin .admin-confirm-dialog::backdrop { background: #17203373; }
+.brave-admin .admin-confirm-dialog .admin-dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.brave-admin .admin-confirm-dialog .admin-dialog-close:hover { background: #f4f6fa; }
+.brave-admin .admin-confirm-dialog .admin-dialog-close .brave-icon { width: 18px; height: 18px; }
+.brave-admin .admin-confirm-dialog .admin-dialog-header { padding: 28px 32px 26px; text-align: center; }
+.brave-admin .admin-confirm-dialog .admin-dialog-symbol {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border: 6px solid;
+    border-radius: 50%;
+}
+.brave-admin .admin-confirm-dialog .admin-dialog-symbol .brave-icon { width: 22px; height: 22px; }
+.brave-admin .admin-confirm-dialog-success .admin-dialog-symbol { border-color: #effaf4; background: #daf2e6; color: #16815d; }
+.brave-admin .admin-confirm-dialog-danger .admin-dialog-symbol { border-color: #fff3f2; background: #fee4e2; color: #d92d20; }
+.brave-admin .admin-confirm-dialog h2 { margin: 16px 0 8px; font-size: 20px; line-height: 1.4; }
+.brave-admin .admin-confirm-dialog .admin-dialog-header > p { color: #526682; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.brave-admin .admin-confirm-dialog > form { margin: 0; gap: 0; }
+.brave-admin .admin-confirm-dialog .admin-dialog-fields { padding: 0 24px 24px; }
+.brave-admin .admin-confirm-dialog .admin-dialog-fields textarea { min-height: 112px; }
+.brave-admin .admin-confirm-dialog .admin-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #e8edf3;
+}
+
+.brave-admin .admin-confirm-dialog .admin-dialog-footer .admin-button {
+    min-width: 96px;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
+}
+.brave-admin .admin-confirm-dialog .admin-button-detail { border-color: #dbe4f0; background: #fff; color: #344054; }
+.brave-admin .admin-confirm-dialog .admin-button-detail:hover { background: #f8fafc; }
+.brave-admin .admin-confirm-dialog .admin-button-primary { border-color: #2f6dae; background: #2f6dae; color: #fff; }
+.brave-admin .admin-confirm-dialog .admin-button-primary:hover { border-color: #285e98; background: #285e98; }
+.brave-admin .admin-confirm-dialog .admin-button-danger { border-color: #d92d20; background: #d92d20; color: #fff; }
+.brave-admin .admin-confirm-dialog .admin-button-danger:hover { border-color: #b42318; background: #b42318; }
+.brave-admin .admin-confirm-dialog button:focus-visible { outline: 2px solid #2f6dae; outline-offset: 3px; }
+@media (max-width: 480px) {
+.brave-admin .admin-confirm-dialog .admin-dialog-header { padding: 26px 20px 22px; }
+.brave-admin .admin-confirm-dialog .admin-dialog-fields { padding-right: 20px; padding-left: 20px; }
+.brave-admin .admin-confirm-dialog .admin-dialog-footer { padding: 16px; }
+}

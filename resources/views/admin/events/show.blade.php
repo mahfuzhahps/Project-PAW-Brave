@@ -178,4 +178,44 @@
         </dl>
         </div>
     </section>
+
+    <section class="admin-table-card admin-note-card" aria-labelledby="inspection-note-title">
+        <div class="admin-note-heading">
+            <div>
+                <h2 id="inspection-note-title">Catatan Pemeriksaan</h2>
+                <p class="admin-form-help">Khusus Admin · Maksimal satu catatan per event</p>
+            </div>
+            @if ($inspectionNote)
+                <div class="admin-action-group">
+                    <a class="admin-button admin-button-detail" href="{{ route('admin.events.notes.edit', $event['id']) }}">Ubah Catatan</a>
+                    <button class="admin-button admin-button-danger" type="button" data-open-dialog="delete-note-dialog">Hapus Catatan</button>
+                </div>
+            @else
+                <a class="admin-button admin-button-detail" href="{{ route('admin.events.notes.create', $event['id']) }}">Tambah Catatan</a>
+            @endif
+        </div>
+        @if ($inspectionNote)
+            <p class="admin-note-content">{{ $inspectionNote->content }}</p>
+            <p class="admin-form-help">Dibuat oleh {{ $inspectionNote->admin->name }} · Diperbarui {{ $inspectionNote->updated_at->locale('id')->translatedFormat('j F Y, H:i') }} WIB</p>
+        @else
+            <p class="admin-note-empty">Belum ada catatan pemeriksaan.</p>
+        @endif
+    </section>
+
+    <section class="admin-table-card admin-actions" aria-label="Tindakan admin">
+        <div class="admin-action-group">
+            @if (strtolower($event['status']) === 'pending')
+                <button class="admin-button admin-button-primary" type="button" data-open-dialog="approve-event-dialog">Setujui</button>
+                <button class="admin-button admin-button-danger" type="button" data-open-dialog="reject-event-dialog">Tolak</button>
+            @else
+                <span class="admin-form-help">Pengajuan sudah berstatus {{ $event['status'] }}.</span>
+            @endif
+        </div>
+        <div class="admin-action-group">
+            <a class="admin-button admin-button-detail" href="{{ route('admin.events.edit', $event['id']) }}">Ubah Event</a>
+            <button class="admin-button admin-button-danger" type="button" data-open-dialog="delete-event-dialog">Hapus Event</button>
+        </div>
+    </section>
+
+    @include('admin.events.dialogs')
 @endsection
