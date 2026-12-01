@@ -13,7 +13,7 @@
 <body class="brave-admin">
     <div class="admin-shell">
         <header class="admin-header">
-            <a class="admin-brand" href="{{ route('preview.admin.dashboard') }}" aria-label="BRAVE - Dashboard Admin">
+            <a class="admin-brand" href="{{ route('admin.dashboard') }}" aria-label="BRAVE - Dashboard Admin">
                 <img class="admin-brand-symbol" src="{{ asset('assets/brave-admin/logo-simpul-kampus.svg') }}" alt="" width="64" height="64">
                 <span class="admin-brand-copy">
                     <strong>BRAVE</strong>
@@ -23,13 +23,16 @@
 
             <div class="admin-account">
                 <div class="admin-identity">
-                    <span class="admin-avatar" aria-hidden="true">A</span>
-                    <span>Admin</span>
+                    <span class="admin-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    <span>{{ auth()->user()->name }}</span>
                 </div>
-                <button class="admin-button admin-button-logout" type="button" disabled>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button class="admin-button admin-button-logout" type="submit">
                     @include('admin.partials.icon', ['name' => 'logout'])
-                    Keluar
-                </button>
+                        Keluar
+                    </button>
+                </form>
             </div>
         </header>
 
@@ -43,9 +46,9 @@
 
             <nav class="admin-nav" aria-label="Navigasi Admin">
                 <a
-                    class="admin-nav-item {{ request()->routeIs('preview.admin.dashboard') ? 'is-active' : '' }}"
-                    href="{{ route('preview.admin.dashboard') }}"
-                    @if (request()->routeIs('preview.admin.dashboard')) aria-current="page" @endif
+                    class="admin-nav-item {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}"
+                    href="{{ route('admin.dashboard') }}"
+                    @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
                 >
                     <span class="admin-nav-icon">
                         @include('admin.partials.icon', ['name' => 'grid'])
@@ -54,9 +57,9 @@
                 </a>
 
                 <a
-                    class="admin-nav-item {{ request()->routeIs('preview.admin.events.*') ? 'is-active' : '' }}"
-                    href="{{ route('preview.admin.events.index') }}"
-                    @if (request()->routeIs('preview.admin.events.*')) aria-current="page" @endif
+                    class="admin-nav-item {{ request()->routeIs('admin.events.*') ? 'is-active' : '' }}"
+                    href="{{ route('admin.events.index') }}"
+                    @if (request()->routeIs('admin.events.*')) aria-current="page" @endif
                 >
                     <span class="admin-nav-icon">
                         @include('admin.partials.icon', ['name' => 'calendar'])
@@ -67,8 +70,10 @@
         </aside>
 
         <main class="admin-main" id="main-content">
+            @include('admin.partials.feedback')
             @yield('content')
         </main>
     </div>
+    <script src="{{ asset('assets/brave-admin/admin.js') }}" defer></script>
 </body>
 </html>

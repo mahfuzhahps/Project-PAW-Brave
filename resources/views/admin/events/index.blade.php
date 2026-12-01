@@ -8,7 +8,7 @@
         <p>Periksa pengajuan event sebelum dipublikasikan.</p>
     </div>
     <form
-    action="{{ route('preview.admin.events.index') }}"
+    action="{{ route('admin.events.index') }}"
     method="GET"
     class="admin-status-filters"
     >
@@ -65,7 +65,7 @@
                         </td>
                         <td>
                             <a
-                                href="{{ route('preview.admin.events.show', ['id' => $event['id']]) }}"
+                                href="{{ route('admin.events.show', $event['id']) }}"
                                 class="admin-button admin-button-detail"
                             >
                                 Detail

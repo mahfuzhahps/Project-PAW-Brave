@@ -1,21 +1,65 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\EventController as AdminEventController;
 
 Route::get('/', function () {
     return view('welcome');
+})->name('home');
+
+Route::get('/register', function () {
+    return view('auth.register');
+})->name('register');
+
+Route::get('/login', [LoginController::class, 'show'])
+    ->name('login');
+
+Route::middleware('guest')->group(function () {
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('register.store');
+
+    Route::post('/login', [LoginController::class, 'authenticate'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
+        ->name('password.request');
+
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
+        ->middleware('throttle:3,1')
+        ->name('password.email');
+
+    Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
+        ->name('password.reset');
+
+    Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
 });
 
-if (app()->environment('local')) {
-    Route::get('/preview/admin/dashboard', [DashboardController::class, 'index'])
-        ->name('preview.admin.dashboard');
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-    Route::get('/preview/admin/events', [AdminEventController::class, 'index'])
-        ->name('preview.admin.events.index');
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/profile', [AccountController::class, 'show'])
+        ->name('profile.show');
 
-    Route::get('/preview/admin/events/{id}', [AdminEventController::class, 'show'])
-    ->whereNumber('id')
-    ->name('preview.admin.events.show');
-}
+    Route::get('/settings', [SettingsController::class, 'show'])
+        ->name('settings.show');
+
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])
+        ->middleware('throttle:5,1')
+        ->name('settings.password.update');
+
+    Route::delete('/settings/account', [SettingsController::class, 'destroy'])
+        ->middleware('throttle:3,1')
+        ->name('settings.account.destroy');
+});
+
+require __DIR__.'/admin.php';

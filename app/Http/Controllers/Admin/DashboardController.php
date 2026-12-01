@@ -3,52 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Support\AdminPreviewEvents;
+use App\Models\Event;
+use App\Support\AdminEventPresenter;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
 {
     public function index(): View
     {
-        abort_unless(app()->environment('local'), 404);
-
-        $events = AdminPreviewEvents::all();
-
+        $totals = Event::query()->selectRaw('status, COUNT(*) AS total')->groupBy('status')->pluck('total', 'status');
         $counts = [
-            'Pending' => 0,
-            'Approved' => 0,
-            'Rejected' => 0,
+            'Pending' => (int) $totals->get('pending', 0),
+            'Approved' => (int) $totals->get('approved', 0),
+            'Rejected' => (int) $totals->get('rejected', 0),
         ];
+        $pendingEvents = Event::query()->with(['category', 'faculty'])
+            ->where('status', 'pending')->orderBy('start_at')->orderBy('id')->get()
+            ->map(fn (Event $event): array => AdminEventPresenter::make($event))->all();
 
-        $pendingEvents = [];
-
-        foreach ($events as $event) {
-            $counts[$event['status']]++;
-
-            if ($event['status'] === 'Pending') {
-                $event['icon'] = match ($event['category']) {
-                    'Bazar' => 'picture',
-                    'Workshop' => 'note',
-                    default => 'calendar',
-                };
-
-                $event['tone'] = match ($event['category']) {
-                    'Bazar' => 'gold',
-                    'Olahraga' => 'green',
-                    default => 'blue',
-                };
-
-                $pendingEvents[] = $event;
-            }
-        }
-
-        usort($pendingEvents, function ($a, $b) {
-            return strcmp($a['date'], $b['date']);
-        });
-
-        return view('admin.dashboard', [
-            'counts' => $counts,
-            'pendingEvents' => $pendingEvents,
-        ]);
+        return view('admin.dashboard', compact('counts', 'pendingEvents'));
     }
 }

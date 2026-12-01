@@ -225,6 +225,7 @@
     }
 }
 
+/* Informasi tambahan pada Detail Pengajuan */
 .brave-admin .admin-detail-grid .admin-detail-wide {
     grid-column: 1 / -1;
 }
@@ -264,4 +265,61 @@
 .brave-admin .admin-detail-rejection dt {
     color: #9f1239;
     font-weight: 600;
+}
+
+
+.brave-admin .admin-event-overview { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: start; gap: 24px; }
+.brave-admin .admin-event-poster { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 260px; border-radius: 10px; background: #edf3fb; color: #526682; text-align: center; font-size: 13px; overflow: hidden; }
+.brave-admin .admin-event-poster > img { display: block; width: 100%; max-height: 340px; object-fit: contain; }
+.brave-admin .admin-event-poster > .brave-icon { width: 38px; height: 38px; color: #2f6dae; }
+.brave-admin .admin-note-card { margin-top: 20px; padding: 24px; }
+.brave-admin .admin-note-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.brave-admin .admin-note-heading h2, .brave-admin .admin-session-section h2 { font-size: 20px; font-weight: 700; line-height: 1.4; }
+.brave-admin .admin-note-content { margin: 18px 0 10px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.brave-admin .admin-note-empty { margin-top: 16px; color: #526682; }
+.brave-admin .admin-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; padding: 16px; }
+.brave-admin .admin-action-group, .brave-admin .admin-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.brave-admin .admin-button-danger { border-color: #f0bcc6; background: #fff; color: #b42338; }
+.brave-admin .admin-button-danger:hover { background: #fff1f2; }
+.brave-admin .admin-form { display: flex; flex-direction: column; gap: 22px; }
+.brave-admin .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.brave-admin .admin-form-wide { grid-column: 1 / -1; }
+.brave-admin .admin-form-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.brave-admin .admin-form-field[hidden] { display: none; }
+.brave-admin .admin-form-field > label { font-size: 14px; font-weight: 600; color: #253b55; }
+.brave-admin .admin-form input:not([type="checkbox"]), .brave-admin .admin-form select, .brave-admin .admin-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd9e9; border-radius: 8px; color: #172033; background: #fff; font: inherit; }
+.brave-admin .admin-form textarea { resize: vertical; line-height: 1.6; }
+.brave-admin .admin-form input:focus-visible, .brave-admin .admin-form textarea:focus-visible, .brave-admin .admin-form select:focus-visible { outline: 2px solid #2f6dae; outline-offset: 2px; }
+.brave-admin .admin-form-help { color: #526682; font-size: 13px; line-height: 1.6; }
+.brave-admin .admin-form-heading { margin-bottom: 24px; }
+.brave-admin .admin-checkbox { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+.brave-admin .admin-checkbox input { width: 17px; height: 17px; accent-color: #2f6dae; }
+.brave-admin .admin-alert { margin-bottom: 20px; padding: 14px 16px; border: 1px solid; border-radius: 10px; font-size: 14px; line-height: 1.6; }
+.brave-admin .admin-alert ul { padding-left: 20px; }
+.brave-admin .admin-alert-success { color: #116141; border-color: #b8e4cb; background: #effaf3; }
+.brave-admin .admin-alert-error { color: #9f1239; border-color: #fecdd3; background: #fff1f2; }
+.brave-admin .admin-field-error { color: #9f1239; font-size: 13px; }
+.brave-admin .admin-dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; border: 0; border-radius: 14px; color: #172033; box-shadow: 0 24px 60px #17203340; }
+.brave-admin .admin-dialog::backdrop { background: #17203380; }
+.brave-admin .admin-dialog h2 { margin-bottom: 12px; font-size: 22px; font-weight: 700; line-height: 1.4; }
+.brave-admin .admin-dialog > p { margin-bottom: 20px; color: #526682; line-height: 1.6; }
+.brave-admin .admin-session-section { padding-top: 20px; border-top: 1px solid #e0e7f1; }
+.brave-admin .admin-session-section > p { margin: 8px 0 16px; }
+.brave-admin .admin-session-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr auto; align-items: end; gap: 12px; margin-bottom: 16px; }
+.brave-admin.admin-login-page { display: grid; place-items: center; min-height: 100dvh; padding: 24px; background: #f3f6fb; }
+.brave-admin .admin-login-card { width: min(440px, 100%); padding: 32px; border: 1px solid #e0e7f1; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #172a4610; }
+.brave-admin .admin-login-heading { margin: 28px 0 24px; }
+.brave-admin .admin-login-heading h1 { font-size: 28px; font-weight: 700; }
+.brave-admin .admin-login-heading p { margin-top: 8px; color: #526682; font-size: 14px; line-height: 1.6; }
+.brave-admin .admin-login-card .admin-form > .admin-button { width: 100%; }
+.brave-admin .summary-pending:focus-visible, .brave-admin .summary-secondary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 1000px) {
+    .brave-admin .admin-event-overview { grid-template-columns: minmax(0, 1fr); }
+    .brave-admin .admin-event-poster { width: min(240px, 100%); min-height: 220px; }
+}
+@media (max-width: 640px) {
+    .brave-admin .admin-form-grid { grid-template-columns: 1fr; }
+    .brave-admin .admin-session-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brave-admin .admin-session-row > :first-child { grid-column: 1 / -1; }
+    .brave-admin .admin-login-card { padding: 24px; }
 }

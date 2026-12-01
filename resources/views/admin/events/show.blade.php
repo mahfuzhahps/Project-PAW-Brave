@@ -11,7 +11,6 @@
 
         $requiresRegistration = (bool) ($event['requires_registration'] ?? false);
         $registrationUrl = trim((string) ($event['registration_url'] ?? ''));
-
         $registrationUrlValid = filter_var($registrationUrl, FILTER_VALIDATE_URL) !== false
             && in_array(
                 strtolower((string) parse_url($registrationUrl, PHP_URL_SCHEME)),
@@ -21,7 +20,7 @@
     @endphp
 
     <a class="admin-detail-back"
-       href="{{ route('preview.admin.events.index') }}">
+       href="{{ route('admin.events.index') }}">
         ← Kembali ke Kelola Event
     </a>
 
@@ -38,6 +37,15 @@
     </div>
 
     <section class="admin-table-card admin-detail-card">
+        <div class="admin-event-overview">
+            <div class="admin-event-poster">
+                @if (!empty($event['poster_path']))
+                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($event['poster_path']) }}" alt="Poster {{ $event['title'] }}">
+                @else
+                    @include('admin.partials.icon', ['name' => 'picture'])
+                    <span>Poster belum tersedia</span>
+                @endif
+            </div>
         <dl class="admin-detail-grid">
             <div>
                 <dt>Penyelenggara</dt>
@@ -57,7 +65,7 @@
                         @foreach ($event['sessions'] as $session)
                             <div>
                                 {{ $formatTanggal($session['date']) }}
-                                · {{ $session['time'] }}–{{ $session['end_time'] }} WIB
+                                · {{ $session['time'] }}@if (!empty($session['end_time']))–{{ $session['end_time'] }}@endif WIB
                             </div>
                         @endforeach
 
@@ -68,7 +76,7 @@
 
                     @else
                         {{ $formatTanggal($event['date']) }}
-                        · {{ $event['time'] }}–{{ $event['end_time'] }} WIB
+                        · {{ $event['time'] }}@if (!empty($event['end_time']))–{{ $event['end_time'] }}@endif WIB
                     @endif
                 </dd>
 
@@ -129,11 +137,9 @@
 
             <div>
                 <dt>Tautan registrasi</dt>
-
                 <dd>
                     @if (!$requiresRegistration)
                         Tidak perlu mendaftar.
-
                     @elseif ($registrationUrlValid)
                         <a class="admin-detail-link"
                            href="{{ $registrationUrl }}"
@@ -141,10 +147,8 @@
                            rel="noopener noreferrer">
                             Buka tautan registrasi (tab baru)
                         </a>
-
                     @elseif ($registrationUrl === '')
                         Tautan registrasi belum dicantumkan.
-
                     @else
                         Tautan registrasi belum valid.
                     @endif
@@ -172,5 +176,6 @@
                 </div>
             @endif
         </dl>
+        </div>
     </section>
 @endsection

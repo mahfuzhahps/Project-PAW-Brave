@@ -48,7 +48,7 @@ class CreateBraveAdmin extends Command
         $user->role = 'admin';
         $user->save();
 
-        $this->info('Akun admin berhasil dibuat. Silakan masuk melalui /admin/login.');
+        $this->info('Akun admin berhasil dibuat. Silakan masuk melalui /login.');
 
         return self::SUCCESS;
     }

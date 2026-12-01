@@ -3,58 +3,36 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Event;
+use App\Support\AdminEventPresenter;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use App\Support\AdminPreviewEvents;
 
 class EventController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-
-    $events = AdminPreviewEvents::all();
-
         $selectedStatus = $request->query('status', 'pending');
 
-        if (!in_array($selectedStatus, ['all', 'pending', 'approved', 'rejected'], true)) {
+        if (! in_array($selectedStatus, ['all', ...Event::STATUSES], true)) {
             $selectedStatus = 'pending';
         }
 
-        $filteredEvents = [];
+        $events = Event::query()->with(['category', 'faculty'])
+            ->when($selectedStatus !== 'all', fn (Builder $query): Builder => $query->where('status', $selectedStatus))
+            ->orderBy('start_at')->orderBy('id')->get()
+            ->map(fn (Event $event): array => AdminEventPresenter::make($event))->all();
 
-        foreach ($events as $event) {
-            if (
-                $selectedStatus === 'all' ||
-                strtolower($event['status']) === $selectedStatus
-            ) {
-                $filteredEvents[] = $event;
-            }
-        }
-
-        usort($filteredEvents, function ($a, $b) {
-            return strcmp($a['date'], $b['date']);
-        });
-        
-        return view('admin.events.index', [
-            'events' => $filteredEvents,
-            'selectedStatus' => $selectedStatus,
-        ]);
+        return view('admin.events.index', compact('events', 'selectedStatus'));
     }
 
-    public function show(int $id)
+    public function show(Event $event): View
     {
-        $selectedEvent = null;
-
-        foreach (AdminPreviewEvents::all() as $event) {
-            if ($event['id'] === $id) {
-                $selectedEvent = $event;
-                break;
-            }
-        }
-
-        abort_if($selectedEvent === null, 404);
+        $event->load(['category', 'faculty']);
 
         return view('admin.events.show', [
-            'event' => $selectedEvent,
+            'event' => AdminEventPresenter::make($event),
         ]);
     }
 }

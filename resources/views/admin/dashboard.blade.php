@@ -13,7 +13,7 @@
             <span></span><span></span><span></span>
         </div>
 
-        <div class="summary-pending">
+        <a class="summary-pending" href="{{ route('admin.events.index', ['status' => 'pending']) }}">
             <span class="summary-icon summary-icon-pending">
                 @include('admin.partials.icon', ['name' => 'clock'])
             </span>
@@ -25,9 +25,9 @@
                 </div>
             </div>
             <span class="summary-gold-dot" aria-hidden="true"></span>
-        </div>
+        </a>
 
-        <div class="summary-secondary">
+        <a class="summary-secondary" href="{{ route('admin.events.index', ['status' => 'approved']) }}">
             <div class="summary-status-title">
                 <span class="summary-icon summary-icon-approved">
                     @include('admin.partials.icon', ['name' => 'check'])
@@ -38,9 +38,9 @@
                 <strong>{{ $counts['Approved'] }}</strong>
                 <p>Disetujui untuk dipublikasikan</p>
             </div>
-        </div>
+        </a>
 
-        <div class="summary-secondary summary-rejected">
+        <a class="summary-secondary summary-rejected" href="{{ route('admin.events.index', ['status' => 'rejected']) }}">
             <div class="summary-status-title">
                 <span class="summary-icon summary-icon-rejected">
                     @include('admin.partials.icon', ['name' => 'close'])
@@ -51,16 +51,16 @@
                 <strong>{{ $counts['Rejected'] }}</strong>
                 <p>Pengajuan ditolak</p>
             </div>
-        </div>
+        </a>
     </section>
 
     <section class="admin-pending-section" aria-labelledby="pending-title">
         <div class="admin-section-heading">
             <h2 id="pending-title">Menunggu pemeriksaan</h2>
-            <button class="admin-button admin-button-primary admin-open-events" type="button" disabled>
+            <a class="admin-button admin-button-primary admin-open-events" href="{{ route('admin.events.index') }}">
                 @include('admin.partials.icon', ['name' => 'arrow'])
                 <span>Buka Kelola Event</span>
-            </button>
+            </a>
         </div>
 
         <div class="admin-table-card">
@@ -105,10 +105,10 @@
                                 </span>
                             </td>
                             <td>
-                                <button class="admin-button admin-button-detail" type="button" disabled aria-label="Detail {{ $event['title'] }}">
+                                <a class="admin-button admin-button-detail" href="{{ route('admin.events.show', $event['id']) }}" aria-label="Detail {{ $event['title'] }}">
                                     @include('admin.partials.icon', ['name' => 'arrow'])
                                     <span>Detail</span>
-                                </button>
+                                </a>
                             </td>
                         </tr>
                     @empty
