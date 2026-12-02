@@ -1,85 +1,135 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $event->title }} - Jelajah Event</title>
+@extends('layouts.member')
+
+@section('title', $event->title)
+
+@push('styles')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
-    <a href="{{ route('events.index') }}">
+@endpush
+
+@section('content')
+<div class="brave-main">
+
+    <a href="{{ route('events.index') }}" class="brave-reset">
         ← Kembali ke Jelajah Event
     </a>
 
-    <h1>{{ $event->title }}</h1>
+    <article class="brave-detail">
 
-    <p>Diselenggarakan oleh: {{ $event->organizer }}</p>
+        <span class="brave-event-category">
+            {{ $event->category?->name ?? 'Tanpa Kategori' }}
+        </span>
 
-    @if ($event->poster_path)
-        <img
-            src="{{ asset('storage/' . $event->poster_path) }}"
-            alt="Poster {{ $event->title }}"
-            width="300"
-        >
-    @endif
+        <h1>{{ $event->title }}</h1>
 
-    <h2>Informasi Event</h2>
-
-    <p>
-        <strong>Kategori:</strong>
-        {{ $event->category?->name ?? '-' }}
-    </p>
-
-    <p>
-        <strong>Fakultas:</strong>
-        {{ $event->faculty?->name ?? 'Semua Fakultas' }}
-    </p>
-
-    <p>
-        <strong>Tanggal:</strong>
-        {{ $event->start_at?->format('d M Y, H:i') ?? '-' }}
-    </p>
-
-    @if ($event->end_at)
         <p>
-            <strong>Sampai:</strong>
-            {{ $event->end_at->format('d M Y, H:i') }}
+            Diselenggarakan oleh:
+            <strong>{{ $event->organizer }}</strong>
         </p>
-    @endif
 
-    <p>
-        <strong>Format:</strong>
-        {{ ucfirst($event->format) }}
-    </p>
-
-    @if ($event->location)
-        <p><strong>Lokasi:</strong> {{ $event->location }}</p>
-    @endif
-
-    @if ($event->platform)
-        <p><strong>Platform:</strong> {{ $event->platform }}</p>
-    @endif
-
-    <p>
-        <strong>Biaya:</strong>
-        {{ $event->fee_type === 'gratis' ? 'Gratis' : 'Berbayar' }}
-
-        @if ($event->fee_type === 'berbayar' && $event->price_amount)
-            - Rp{{ number_format($event->price_amount, 0, ',', '.') }}
+        @if ($event->poster_path)
+            <img
+                src="{{ asset('storage/' . $event->poster_path) }}"
+                alt="Poster {{ $event->title }}"
+            >
         @endif
-    </p>
 
-    <h2>Deskripsi Event</h2>
-    <p>{{ $event->description }}</p>
+        <h2>Informasi Event</h2>
 
-    @if ($event->requires_registration && $event->registration_url)
-        <a
-            href="{{ $event->registration_url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Daftar Sekarang
-        </a>
-    @endif
-</body>
-</html>
+        <div class="brave-event-meta">
+            <span>
+                📅 {{ $event->date_label }}:
+                {{ $event->start_at?->format('d M Y, H:i') ?? '-' }}
+            </span>
+
+            @if ($event->end_at)
+                <span>
+                    🗓️ Sampai:
+                    {{ $event->end_at->format('d M Y, H:i') }}
+                </span>
+            @endif
+
+            <span>
+                🏛️ Fakultas:
+                {{ $event->faculty?->name ?? 'Universitas / lintas fakultas' }}
+            </span>
+
+            <span>
+                📍 Format:
+                {{ ucfirst($event->format) }}
+            </span>
+
+            @if ($event->location)
+                <span>
+                    📌 Lokasi:
+                    {{ $event->location }}
+                </span>
+            @endif
+
+            @if ($event->platform)
+                <span>
+                    💻 Platform:
+                    {{ $event->platform }}
+                </span>
+            @endif
+
+            <span>
+                👥 Target peserta:
+                {{ $event->audience }}
+            </span>
+
+            <span>
+                💰 Biaya:
+                {{ in_array($event->fee_type, ['free', 'gratis'], true) ? 'Gratis' : 'Berbayar' }}
+
+                @if (in_array($event->fee_type, ['paid', 'berbayar'], true) && $event->price_amount)
+                    - Rp{{ number_format($event->price_amount, 0, ',', '.') }}
+                @endif
+            </span>
+
+            <span>
+                📝 Registrasi:
+                {{ $event->requires_registration ? 'Wajib registrasi' : 'Tidak wajib' }}
+            </span>
+
+            @if ($event->registration_deadline)
+                <span>
+                    ⏰ Batas pendaftaran:
+                    {{ $event->registration_deadline->format('d M Y') }}
+                </span>
+            @endif
+        </div>
+
+        @if ($event->schedule_note)
+            <h2>Informasi Jadwal</h2>
+            <p>{{ $event->schedule_note }}</p>
+        @endif
+
+        <h2>Deskripsi Event</h2>
+
+        <p>{{ $event->description }}</p>
+
+        @if ($event->meeting_url)
+            <p>
+                <a href="{{ $event->meeting_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="brave-event-link">
+                    Buka Tautan Pertemuan
+                </a>
+            </p>
+        @endif
+
+        @if ($event->requires_registration && $event->registration_url)
+            <a
+                href="{{ $event->registration_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="brave-button"
+            >
+                Daftar Sekarang
+            </a>
+        @endif
+
+    </article>
+</div>
+@endsection

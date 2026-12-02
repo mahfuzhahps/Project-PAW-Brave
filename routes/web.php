@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\AccountController;
@@ -6,6 +5,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\MyEventController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -68,6 +68,19 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::delete('/settings/account', [SettingsController::class, 'destroy'])
         ->middleware('throttle:3,1')
         ->name('settings.account.destroy');
+
+    Route::get('/event-saya', [MyEventController::class, 'index'])
+        ->name('my-events.index');
+
+    Route::get('/event-saya/create', [MyEventController::class, 'create'])
+        ->name('my-events.create');
+
+    Route::post('/event-saya', [MyEventController::class, 'store'])
+        ->name('my-events.store');
+
+    Route::get('/event-saya/{event}', [MyEventController::class, 'show'])
+        ->whereNumber('event')
+        ->name('my-events.show');
 });
 
 require __DIR__.'/admin.php';
