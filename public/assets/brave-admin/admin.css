@@ -759,8 +759,6 @@
         color: #64748b;
         font-size: 12px;
     }
-
-    
     .brave-admin .admin-event-table td:nth-child(4) {
         order: -1;
     }

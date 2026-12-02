@@ -66,10 +66,11 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
         ->middleware('throttle:5,1')
         ->name('settings.password.update');
 
-    Route::delete('/settings/account', [SettingsController::class, 'destroy'])
+    Route::delete('/settings/account', [AccountController::class, 'destroy'])
         ->middleware('throttle:3,1')
         ->name('settings.account.destroy');
 
+    // Event Saya
     Route::get('/event-saya', [MyEventController::class, 'index'])
         ->name('my-events.index');
 
@@ -82,6 +83,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/event-saya/{event}', [MyEventController::class, 'show'])
         ->whereNumber('event')
         ->name('my-events.show');
+
+        // Event Tersimpan
     Route::get('/event-tersimpan', [SavedEventController::class, 'index'])
         ->name('saved-events');
 

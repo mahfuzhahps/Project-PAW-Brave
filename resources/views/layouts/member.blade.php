@@ -37,11 +37,11 @@
                     Jelajah Event
                 </a>
 
-                <a href="{{ url('/event-tersimpan') }}" class="member-navigation__link">
+                <a href="{{ route('saved-events') }}" class="member-navigation__link">
                     Event Tersimpan
                 </a>
 
-                <a href="{{ url('/event-saya') }}" class="member-navigation__link">
+                <a href="{{ route('my-events.index') }}" class="member-navigation__link">
                     Event Saya
                 </a>
             </nav>
