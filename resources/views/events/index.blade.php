@@ -16,9 +16,7 @@
                 menarik di lingkungan Universitas Brawijaya.
             </p>
 
-            <form action="{{ route('events.index') }}"
-                  method="GET"
-                  class="brave-search">
+            <form action="{{ route('events.index') }}" method="GET" class="brave-search">
                 <input
                     type="text"
                     name="search"
@@ -30,9 +28,7 @@
             </form>
         </section>
 
-        <form action="{{ route('events.index') }}"
-              method="GET"
-              class="brave-filter">
+        <form action="{{ route('events.index') }}" method="GET" class="brave-filter">
             <input
                 type="hidden"
                 name="search"
@@ -80,10 +76,10 @@
 
             <select name="fee_type" onchange="this.form.submit()">
                 <option value="">Semua Biaya</option>
-                <option value="gratis" {{ request('fee_type') === 'gratis' ? 'selected' : '' }}>
+                <option value="gratis" {{ request('fee_type') === 'gratis' || request('fee_type') === 'free' ? 'selected' : '' }}>
                     Gratis
                 </option>
-                <option value="berbayar" {{ request('fee_type') === 'berbayar' ? 'selected' : '' }}>
+                <option value="berbayar" {{ request('fee_type') === 'berbayar' || request('fee_type') === 'paid' ? 'selected' : '' }}>
                     Berbayar
                 </option>
             </select>
@@ -133,16 +129,39 @@
                                     </span>
 
                                     <span>
-                                        {{ $event->fee_type === 'gratis' ? 'Gratis' : 'Berbayar' }}
+                                        {{ in_array($event->fee_type, ['gratis', 'free'], true) ? 'Gratis' : 'Berbayar' }}
                                     </span>
                                 </div>
 
-                                <a
-                                    href="{{ route('events.show', $event->id) }}"
-                                    class="brave-event-link"
-                                >
-                                    Lihat Detail Event
-                                </a>
+                                <div class="brave-event-actions">
+                                    <a
+                                        href="{{ route('events.show', $event->id) }}"
+                                        class="brave-event-link"
+                                    >
+                                        Lihat Detail Event
+                                    </a>
+
+                                    @auth
+                                        @if (auth()->user()->hasRole('mahasiswa'))
+                                            <button
+                                                type="button"
+                                                class="brave-bookmark-button {{ $event->is_bookmarked ? 'saved' : '' }}"
+                                                data-bookmark-button
+                                                data-event-id="{{ $event->id }}"
+                                                data-saved="{{ $event->is_bookmarked ? 'true' : 'false' }}"
+                                            >
+                                                {{ $event->is_bookmarked ? 'Tersimpan' : 'Simpan Event' }}
+                                            </button>
+                                        @endif
+                                    @else
+                                        <a
+                                            href="{{ route('login') }}"
+                                            class="brave-bookmark-button"
+                                        >
+                                            Simpan Event
+                                        </a>
+                                    @endauth
+                                </div>
                             </div>
                         </article>
                     @endforeach

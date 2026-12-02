@@ -12,6 +12,11 @@ class EventController extends Controller
     public function index(Request $request)
     {
         $events = Event::with(['category', 'faculty', 'user'])
+            ->withExists([
+                'bookmarks as is_bookmarked' => function ($query) use ($request) {
+                    $query->where('user_id', $request->user()?->id);
+                },
+            ])
             ->where('status', 'approved')
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->input('search');
@@ -59,7 +64,7 @@ class EventController extends Controller
         ));
     }
 
-    public function show(Event $event)
+    public function show(Request $request, Event $event)
     {
         abort_unless($event->status === 'approved', 404);
 
@@ -69,6 +74,10 @@ class EventController extends Controller
             'user',
         ]);
 
-        return view('events.show', compact('event'));
+        $isBookmarked = $request->user()
+            ? $event->bookmarks()->where('user_id', $request->user()->id)->exists()
+            : false;
+
+        return view('events.show', compact('event', 'isBookmarked'));
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\MyEventController;
+use App\Http\Controllers\SavedEventController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -81,6 +82,20 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/event-saya/{event}', [MyEventController::class, 'show'])
         ->whereNumber('event')
         ->name('my-events.show');
+    Route::get('/event-tersimpan', [SavedEventController::class, 'index'])
+        ->name('saved-events');
+
+    Route::post('/events/{event}/bookmark', [SavedEventController::class, 'store'])
+        ->whereNumber('event')
+        ->name('bookmarks.store');
+
+    Route::delete('/events/{event}/bookmark', [SavedEventController::class, 'destroy'])
+        ->whereNumber('event')
+        ->name('bookmarks.destroy');
+
+    Route::put('/events/{event}/bookmark/note', [SavedEventController::class, 'updateNote'])
+        ->whereNumber('event')
+        ->name('bookmarks.note.update');
 });
 
 require __DIR__.'/admin.php';
