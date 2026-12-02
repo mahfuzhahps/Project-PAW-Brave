@@ -11,8 +11,6 @@ use App\Http\Controllers\SavedEventController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
-
-
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
@@ -69,12 +67,13 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
         ->middleware('throttle:5,1')
         ->name('settings.password.update');
 
-    Route::delete('/settings/account', [SettingsController::class, 'destroy'])
+    Route::delete('/settings/account', [AccountController::class, 'destroy'])
         ->middleware('throttle:3,1')
         ->name('settings.account.destroy');
 
+    // Event Saya
     Route::get('/event-saya', [MyEventController::class, 'index'])
-    ->name('my-events.index');
+        ->name('my-events.index');
 
     Route::get('/event-saya/create', [MyEventController::class, 'create'])
         ->name('my-events.create');
@@ -85,10 +84,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/event-saya/{event}', [MyEventController::class, 'show'])
         ->whereNumber('event')
         ->name('my-events.show');
-});
 
-// Fitur Event Tersimpan khusus pengguna mahasiswa yang sudah login.
-Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    // Event Tersimpan
     Route::get('/event-tersimpan', [SavedEventController::class, 'index'])
         ->name('saved-events');
 
@@ -103,4 +100,3 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 });
 
 require __DIR__.'/admin.php';
-

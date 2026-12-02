@@ -410,3 +410,383 @@
 .brave-admin .admin-confirm-dialog .admin-dialog-fields { padding-right: 20px; padding-left: 20px; }
 .brave-admin .admin-confirm-dialog .admin-dialog-footer { padding: 16px; }
 }
+
+.brave-admin .admin-event-table .admin-button-detail {
+    width: 110px;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 8px;
+    gap: 8px;
+    color: #2f6dae;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.brave-admin button:not(:disabled),
+.brave-admin a[href] {
+    cursor: pointer;
+}
+
+
+.brave-admin { min-width: 0; }
+.brave-admin .admin-shell { width: 100%; }
+
+.brave-admin .admin-account,
+.brave-admin .admin-identity,
+.brave-admin .admin-page-heading,
+.brave-admin .summary-pending,
+.brave-admin .admin-event-overview > *,
+.brave-admin .admin-detail-grid > *,
+.brave-admin .admin-note-heading > div {
+    min-width: 0;
+}
+
+.brave-admin .admin-page-heading h1,
+.brave-admin .admin-page-heading p,
+.brave-admin .admin-identity > span:last-child,
+.brave-admin .event-title,
+.brave-admin .event-organizer,
+.brave-admin .admin-form-help,
+.brave-admin .admin-alert,
+.brave-admin .admin-dialog h2 {
+    overflow-wrap: anywhere;
+}
+
+.brave-admin .admin-detail-heading > .admin-status,
+.brave-admin .admin-nav-icon,
+.brave-admin .admin-checkbox input {
+    flex-shrink: 0;
+}
+
+
+.brave-admin .admin-table-card:has(> .admin-event-table) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.brave-admin .admin-event-table { min-width: 800px; }
+
+.brave-admin .admin-form input:not([type="checkbox"]),
+.brave-admin .admin-form select,
+.brave-admin .admin-form textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.brave-admin .admin-event-poster { max-width: 100%; }
+
+
+@media (max-width: 1100px) {
+    .brave-admin .admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .brave-admin .admin-header {
+        flex-wrap: wrap;
+        gap: 16px;
+        min-height: 76px;
+        padding: 12px 24px;
+    }
+
+    .brave-admin .admin-account { flex-wrap: wrap; gap: 16px; }
+    .brave-admin .admin-sidebar { min-height: 0; padding: 12px 24px; }
+    .brave-admin .admin-sidebar-art { display: none; }
+
+    .brave-admin .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .brave-admin .admin-nav-item {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .brave-admin .admin-main { padding: 24px 24px 40px; }
+    .brave-admin .admin-section-heading { flex-wrap: wrap; }
+}
+
+
+@media (max-width: 900px) {
+    .brave-admin .admin-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .brave-admin .summary-pending { grid-column: 1 / -1; }
+    .brave-admin .summary-secondary { padding: 12px 16px; }
+    .brave-admin .summary-secondary-total { flex-wrap: wrap; gap: 8px 16px; }
+    .brave-admin .summary-secondary-total > p { font-size: 12px; }
+}
+
+
+@media (max-width: 640px) {
+    .brave-admin .admin-header { gap: 12px; padding: 12px 16px; }
+    .brave-admin .admin-brand-symbol { width: 48px; height: 48px; }
+    .brave-admin .admin-brand-copy strong { font-size: 18px; }
+
+    .brave-admin .admin-account {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .brave-admin .admin-identity { flex: 1; gap: 8px; }
+    .brave-admin .admin-button-logout { min-height: 44px; }
+    .brave-admin .admin-sidebar { padding: 10px 16px; }
+    .brave-admin .admin-nav-item { gap: 8px; padding: 10px 8px; font-size: 13px; }
+    .brave-admin .admin-main { padding: 20px 16px 32px; }
+
+    .brave-admin .admin-page-heading h1 {
+        font-size: 28px;
+        line-height: 1.25;
+        letter-spacing: -.4px;
+    }
+
+    .brave-admin .admin-section-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .brave-admin .admin-section-heading h2 { font-size: 22px; line-height: 1.35; }
+    .brave-admin .admin-open-events { width: 100%; min-width: 0; }
+    .brave-admin .admin-summary { margin-top: 24px; padding: 16px; }
+    .brave-admin .admin-pending-section { margin-top: 28px; }
+
+    .brave-admin .admin-status-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brave-admin .admin-status-filters .admin-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 8px;
+    }
+
+    .brave-admin .admin-event-table:has(.admin-table-empty) { min-width: 0; }
+    .brave-admin .admin-event-table:has(.admin-table-empty) thead { display: none; }
+    .brave-admin .admin-detail-heading { flex-direction: column; gap: 12px; }
+
+    .brave-admin .admin-detail-card,
+    .brave-admin .admin-note-card {
+        padding: 18px;
+    }
+
+    .brave-admin .admin-detail-grid,
+    .brave-admin .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .brave-admin .admin-event-overview { gap: 20px; }
+    .brave-admin .admin-note-heading { gap: 14px; }
+    .brave-admin .admin-actions { flex-direction: column; align-items: stretch; }
+
+    .brave-admin .admin-action-group,
+    .brave-admin .admin-form-actions {
+        width: 100%;
+    }
+
+    .brave-admin .admin-action-group > .admin-button,
+    .brave-admin .admin-form-actions > .admin-button {
+        flex: 1 1 140px;
+        min-width: 0;
+        min-height: 44px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .brave-admin .admin-note-heading > .admin-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .brave-admin .admin-form { gap: 18px; }
+
+    .brave-admin .admin-form input:not([type="checkbox"]),
+    .brave-admin .admin-form select,
+    .brave-admin .admin-form textarea {
+        font-size: 16px;
+    }
+
+    .brave-admin .admin-session-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brave-admin .admin-session-row > :first-child,
+    .brave-admin .admin-session-row > .admin-button {
+        grid-column: 1 / -1;
+    }
+
+    .brave-admin .admin-session-row > .admin-button {
+        justify-self: start;
+        max-width: 100%;
+    }
+
+    .brave-admin .admin-confirm-dialog .admin-dialog-header {
+        padding: 32px 20px 20px;
+    }
+
+    .brave-admin .admin-confirm-dialog .admin-dialog-fields {
+        padding: 0 16px 20px;
+    }
+
+    .brave-admin .admin-confirm-dialog .admin-dialog-footer { padding: 16px; }
+
+    .brave-admin .admin-confirm-dialog .admin-dialog-footer .admin-button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .brave-admin .admin-confirm-dialog .admin-dialog-close {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brave-admin .admin-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .brave-admin .summary-pending { grid-column: auto; }
+
+    .brave-admin .summary-rejected {
+        border-left: 0;
+        border-top: 1px solid #ffffff40;
+        padding-top: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brave-admin .admin-session-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+@media (max-width: 1100px) {
+    .brave-admin .admin-table-card:has(> .admin-event-table) {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .brave-admin .admin-event-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .brave-admin .admin-event-table colgroup {
+        display: none;
+    }
+
+    .brave-admin .admin-event-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .brave-admin .admin-event-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .brave-admin .admin-event-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid #e0e7f1;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 12px #172a460a;
+    }
+
+    .brave-admin .admin-event-table td {
+        display: block;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .brave-admin .admin-event-table .event-title {
+        font-size: 17px;
+        line-height: 1.45;
+    }
+
+    .brave-admin .admin-event-table .event-organizer {
+        color: #192235;
+    }
+
+    .brave-admin .admin-event-table td:nth-child(2)::before {
+        content: 'Penyelenggara';
+    }
+
+    .brave-admin .admin-event-table td:nth-child(3)::before {
+        content: 'Tanggal event';
+    }
+
+    .brave-admin .admin-event-table td:nth-child(2)::before,
+    .brave-admin .admin-event-table td:nth-child(3)::before {
+        display: block;
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 12px;
+    }
+    .brave-admin .admin-event-table td:nth-child(4) {
+        order: -1;
+    }
+
+    .brave-admin .admin-event-table td:last-child {
+        margin-top: auto;
+    }
+
+    .brave-admin .admin-event-table .admin-button-detail {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .brave-admin .admin-event-table tr:has(.admin-table-empty) {
+        grid-column: 1 / -1;
+        justify-content: center;
+        min-height: 140px;
+    }
+
+    .brave-admin .admin-event-table td.admin-table-empty {
+        margin: 0;
+        text-align: center;
+    }
+}
+
+
+@media (min-width: 760px) and (max-width: 1100px) {
+    .brave-admin .admin-event-table tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

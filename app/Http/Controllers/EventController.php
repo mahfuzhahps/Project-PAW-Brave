@@ -32,7 +32,15 @@ class EventController extends Controller
                 $query->where('format', $request->input('format'));
             })
             ->when($request->filled('fee_type'), function ($query) use ($request) {
-                $query->where('fee_type', $request->input('fee_type'));
+                $feeType = $request->input('fee_type');
+
+                $feeTypes = match ($feeType) {
+                    'gratis' => ['gratis', 'free'],
+                    'berbayar' => ['berbayar', 'paid'],
+                    default => [$feeType],
+                };
+
+                $query->whereIn('fee_type', $feeTypes);
             })
             ->orderBy('start_at', 'asc')
             ->paginate(12)

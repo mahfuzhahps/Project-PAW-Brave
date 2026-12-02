@@ -1,28 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jelajah Event - BRAVE</title>
+@extends('layouts.member')
 
+@section('title', 'Jelajah Event')
+
+@push('styles')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+@endpush
 
-    <header class="brave-header">
-        <nav class="brave-nav">
-            <a href="{{ route('events.index') }}" class="brave-logo">BRAVE.</a>
-
-            <div class="brave-menu">
-                <a href="{{ route('events.index') }}" class="active">Jelajah Event</a>
-                <a href="{{ route('saved-events') }}">Event Tersimpan</a>
-                <a href="{{ route('my-events.index') }}">Event Saya</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="brave-main">
-
+@section('content')
+    <div class="brave-main">
         <section class="brave-hero">
             <h1>Jelajahi Event Menarik!</h1>
 
@@ -31,7 +16,9 @@
                 menarik di lingkungan Universitas Brawijaya.
             </p>
 
-            <form action="{{ route('events.index') }}" method="GET" class="brave-search">
+            <form action="{{ route('events.index') }}"
+                  method="GET"
+                  class="brave-search">
                 <input
                     type="text"
                     name="search"
@@ -43,8 +30,9 @@
             </form>
         </section>
 
-        <form action="{{ route('events.index') }}" method="GET" class="brave-filter">
-
+        <form action="{{ route('events.index') }}"
+              method="GET"
+              class="brave-filter">
             <input
                 type="hidden"
                 name="search"
@@ -53,9 +41,12 @@
 
             <select name="category" onchange="this.form.submit()">
                 <option value="">Semua Kategori</option>
+
                 @foreach ($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ request('category') == $category->id ? 'selected' : '' }}>
+                    <option
+                        value="{{ $category->id }}"
+                        {{ request('category') == $category->id ? 'selected' : '' }}
+                    >
                         {{ $category->name }}
                     </option>
                 @endforeach
@@ -63,9 +54,12 @@
 
             <select name="faculty" onchange="this.form.submit()">
                 <option value="">Semua Fakultas</option>
+
                 @foreach ($faculties as $faculty)
-                    <option value="{{ $faculty->id }}"
-                        {{ request('faculty') == $faculty->id ? 'selected' : '' }}>
+                    <option
+                        value="{{ $faculty->id }}"
+                        {{ request('faculty') == $faculty->id ? 'selected' : '' }}
+                    >
                         {{ $faculty->name }}
                     </option>
                 @endforeach
@@ -73,18 +67,30 @@
 
             <select name="format" onchange="this.form.submit()">
                 <option value="">Semua Format</option>
-                <option value="daring" {{ request('format') == 'daring' ? 'selected' : '' }}>Daring</option>
-                <option value="luring" {{ request('format') == 'luring' ? 'selected' : '' }}>Luring</option>
-                <option value="hybrid" {{ request('format') == 'hybrid' ? 'selected' : '' }}>Hybrid</option>
+                <option value="daring" {{ request('format') == 'daring' ? 'selected' : '' }}>
+                    Daring
+                </option>
+                <option value="luring" {{ request('format') == 'luring' ? 'selected' : '' }}>
+                    Luring
+                </option>
+                <option value="hybrid" {{ request('format') == 'hybrid' ? 'selected' : '' }}>
+                    Hybrid
+                </option>
             </select>
 
             <select name="fee_type" onchange="this.form.submit()">
                 <option value="">Semua Biaya</option>
-                <option value="free" {{ request('fee_type') == 'free' ? 'selected' : '' }}>Gratis</option>
-                <option value="paid" {{ request('fee_type') == 'paid' ? 'selected' : '' }}>Berbayar</option>
+                <option value="gratis" {{ request('fee_type') === 'gratis' ? 'selected' : '' }}>
+                    Gratis
+                </option>
+                <option value="berbayar" {{ request('fee_type') === 'berbayar' ? 'selected' : '' }}>
+                    Berbayar
+                </option>
             </select>
 
-            <a href="{{ route('events.index') }}" class="brave-reset">Reset Filter</a>
+            <a href="{{ route('events.index') }}" class="brave-reset">
+                Reset Filter
+            </a>
         </form>
 
         <section>
@@ -94,12 +100,9 @@
             </div>
 
             @if ($events->count() > 0)
-
                 <div class="brave-event-grid">
-
                     @foreach ($events as $event)
                         <article class="brave-event-card">
-
                             <div class="brave-event-poster">
                                 @if ($event->poster_path)
                                     <img
@@ -110,7 +113,6 @@
                             </div>
 
                             <div class="brave-event-content">
-
                                 <span class="brave-event-category">
                                     {{ $event->category?->name ?? 'Tanpa Kategori' }}
                                 </span>
@@ -123,8 +125,7 @@
                                     </span>
 
                                     <span>
-                                        📍
-                                        {{ $event->location ?? $event->platform ?? ucfirst($event->format) }}
+                                        📍 {{ $event->location ?? $event->platform ?? ucfirst($event->format) }}
                                     </span>
 
                                     <span>
@@ -132,7 +133,7 @@
                                     </span>
 
                                     <span>
-                                        {{ $event->fee_type == 'free' ? 'Gratis' : 'Berbayar' }}
+                                        {{ $event->fee_type === 'gratis' ? 'Gratis' : 'Berbayar' }}
                                     </span>
                                 </div>
 
@@ -142,19 +143,15 @@
                                 >
                                     Lihat Detail Event
                                 </a>
-
                             </div>
                         </article>
                     @endforeach
-
                 </div>
 
                 <div class="brave-pagination">
                     {{ $events->links() }}
                 </div>
-
             @else
-
                 <div class="brave-empty">
                     <h3>Belum Ada Event</h3>
                     <p>
@@ -162,11 +159,7 @@
                         Coba gunakan kata kunci atau filter lainnya.
                     </p>
                 </div>
-
             @endif
         </section>
-
-    </main>
-
-</body>
-</html>
+    </div>
+@endsection
