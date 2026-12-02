@@ -1,9 +1,11 @@
+
 <?php
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +47,12 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::get('/events', [EventController::class, 'index'])
+    ->name('events.index');
+
+Route::get('/events/{event}', [EventController::class, 'show'])
+    ->name('events.show');
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/profile', [AccountController::class, 'show'])
