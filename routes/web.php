@@ -1,12 +1,11 @@
-
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Auth\ForgotPasswordController;
-use App\Http\Controllers\AccountController;
 use App\Http\Controllers\SettingsController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -62,3 +61,5 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
         ->middleware('throttle:3,1')
         ->name('settings.account.destroy');
 });
+
+require __DIR__.'/admin.php';

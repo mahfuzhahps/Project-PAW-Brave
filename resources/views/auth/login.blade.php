@@ -121,7 +121,7 @@
                                             name="email"
                                             type="email"
                                             placeholder="nama@email.com"
-                                            value="{{ old('email') }}"
+                                            value="{{ is_string(old('email')) ? old('email') : '' }}"
                                             autocomplete="username"
                                             inputmode="email"
                                             autocapitalize="none"
