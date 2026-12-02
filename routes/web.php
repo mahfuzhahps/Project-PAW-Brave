@@ -10,6 +10,8 @@ use App\Http\Controllers\SavedEventController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
+
+
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
@@ -87,3 +89,4 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 });
 
 require __DIR__.'/admin.php';
+

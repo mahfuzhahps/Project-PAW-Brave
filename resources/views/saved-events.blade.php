@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Event Tersimpan | BRAVE</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/saved-events.js'])
 </head>
 <body>
 <div class="app-shell">
@@ -254,7 +254,11 @@
 
 <script>
     window.savedEventsConfig = {
-        baseUrl: @json(route('saved-events'))
+        baseUrl: @json(route('saved-events')),
+        events: @json($events),
+        deleteUrl: @json(url('/events/__ID__/bookmark')),
+        noteUrl: @json(url('/events/__ID__/bookmark/note')),
+        csrfToken: @json(csrf_token())
     };
 </script>
 </body>
