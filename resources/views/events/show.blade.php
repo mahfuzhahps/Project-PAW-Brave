@@ -7,8 +7,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-
-    <a href="{{ route('events.index') }}">← Kembali ke Jelajah Event</a>
+    <a href="{{ route('events.index') }}">
+        ← Kembali ke Jelajah Event
+    </a>
 
     <h1>{{ $event->title }}</h1>
 
@@ -24,15 +25,32 @@
 
     <h2>Informasi Event</h2>
 
-    <p><strong>Kategori:</strong> {{ $event->category?->name ?? '-' }}</p>
-    <p><strong>Fakultas:</strong> {{ $event->faculty?->name ?? 'Semua Fakultas' }}</p>
-    <p><strong>Tanggal:</strong> {{ $event->start_at?->format('d M Y, H:i') ?? '-' }}</p>
+    <p>
+        <strong>Kategori:</strong>
+        {{ $event->category?->name ?? '-' }}
+    </p>
+
+    <p>
+        <strong>Fakultas:</strong>
+        {{ $event->faculty?->name ?? 'Semua Fakultas' }}
+    </p>
+
+    <p>
+        <strong>Tanggal:</strong>
+        {{ $event->start_at?->format('d M Y, H:i') ?? '-' }}
+    </p>
 
     @if ($event->end_at)
-        <p><strong>Sampai:</strong> {{ $event->end_at->format('d M Y, H:i') }}</p>
+        <p>
+            <strong>Sampai:</strong>
+            {{ $event->end_at->format('d M Y, H:i') }}
+        </p>
     @endif
 
-    <p><strong>Format:</strong> {{ ucfirst($event->format) }}</p>
+    <p>
+        <strong>Format:</strong>
+        {{ ucfirst($event->format) }}
+    </p>
 
     @if ($event->location)
         <p><strong>Lokasi:</strong> {{ $event->location }}</p>
@@ -44,9 +62,9 @@
 
     <p>
         <strong>Biaya:</strong>
-        {{ $event->fee_type == 'free' ? 'Gratis' : 'Berbayar' }}
+        {{ $event->fee_type === 'gratis' ? 'Gratis' : 'Berbayar' }}
 
-        @if ($event->fee_type == 'paid' && $event->price_amount)
+        @if ($event->fee_type === 'berbayar' && $event->price_amount)
             - Rp{{ number_format($event->price_amount, 0, ',', '.') }}
         @endif
     </p>
@@ -55,10 +73,13 @@
     <p>{{ $event->description }}</p>
 
     @if ($event->requires_registration && $event->registration_url)
-        <a href="{{ $event->registration_url }}" target="_blank" rel="noopener noreferrer">
+        <a
+            href="{{ $event->registration_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             Daftar Sekarang
         </a>
     @endif
-
 </body>
 </html>
