@@ -55,7 +55,7 @@ class LoginController extends Controller
         $defaultRedirect = $user->role === 'admin'
             && Route::has('admin.dashboard')
                 ? route('admin.dashboard')
-                : route('home');
+                : route('events.index');
 
         $redirectUrl = $request->session()->pull(
             'url.intended',
