@@ -18,7 +18,7 @@
     <header class="member-header">
         <div class="member-header__inner">
 
-            <a href="{{ url('/jelajah-event') }}" class="member-brand">
+            <a href="{{ route('events.index') }}" class="member-brand">
                 <img
                     src="{{ asset('assets/images/BRAVE%20symbol.svg') }}"
                     alt="BRAVE"
@@ -33,7 +33,7 @@
             </a>
 
             <nav class="member-navigation" aria-label="Navigasi utama">
-                <a href="{{ url('/jelajah-event') }}" class="member-navigation__link">
+                <a href="{{ route('events.index') }}" class="member-navigation__link">
                     Jelajah Event
                 </a>
 

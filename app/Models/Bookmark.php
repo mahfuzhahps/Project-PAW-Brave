@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['note'])]
+#[Fillable([
+    'user_id',
+    'event_id',
+    'note',
+])]
 class Bookmark extends Model
 {
     use HasFactory;
