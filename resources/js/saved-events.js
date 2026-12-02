@@ -1,4 +1,3 @@
-
 const config = window.savedEventsConfig || {};
 
 const baseUrl = config.baseUrl || '/event-tersimpan';

@@ -15,8 +15,8 @@
 
             <div class="brave-menu">
                 <a href="{{ route('events.index') }}" class="active">Jelajah Event</a>
-                <a href="#">Event Tersimpan</a>
-                <a href="#">Event Saya</a>
+                <a href="{{ route('saved-events') }}">Event Tersimpan</a>
+                <a href="{{ route('my-events.index') }}">Event Saya</a>
             </div>
         </nav>
     </header>

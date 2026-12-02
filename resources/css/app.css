@@ -19,6 +19,25 @@
     --brave-border: #E5EAF0;
     --brave-yellow: #F2A93B;
     --brave-white: #FFFFFF;
+    --font: "Inter", Arial, sans-serif;
+    --blue: #2F6DAE;
+    --blue-dark: #1e548e;
+    --blue-soft: #eaf3fc;
+    --blue-tint: #edf5fc;
+    --gold: #F2A93B;
+    --bg: #F6F8FB;
+    --ink: #172033;
+    --muted: #5F6B7A;
+    --muted-2: #8792A1;
+    --muted-3: #8b96a5;
+    --slate: #526174;
+    --line: #E5EAF0;
+    --line-soft: #EDF0F4;
+    --line-strong: #dfe5ec;
+    --white: #fff;
+    --danger: #D94A4A;
+    --shadow: 0 10px 30px rgba(24, 54, 88, .07);
+    --content-w: 1120px;
 }
 
 * {
@@ -49,6 +68,8 @@ button,
 a,
 select {
     -webkit-tap-highlight-color: transparent;
+}
+
 body {
     margin: 0;
     background: var(--brave-bg);
@@ -488,10 +509,12 @@ button {
    4. MAIN CONTENT
 ========================================== */
 
-.main-content {
-    margin-left: 231px;
-    padding: 118px 40px 70px;
+.saved-events-page {
+    width: 100%;
+    max-width: 1200px;
     min-height: 100vh;
+    margin: 0 auto;
+    padding: 36px 28px 72px;
 }
 
 .page-heading {
@@ -1513,9 +1536,9 @@ button {
         display: none;
     }
 
-    .main-content {
-        margin: 0;
-        padding: 94px 18px 105px;
+    .saved-events-page {
+        margin: 0 auto;
+        padding: 24px 18px 48px;
     }
 
     .page-heading {
@@ -2163,6 +2186,4 @@ select {
     .brave-detail {
         padding: 22px;
     }
-}
-
 }
