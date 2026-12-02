@@ -9,19 +9,18 @@ use Illuminate\Support\Facades\Auth;
 
 class SavedEventController extends Controller
 {
-    /**
-     * Menampilkan daftar event yang disimpan
-     * oleh pengguna yang sedang login.
-     */
     public function index()
     {
+        $categories = \App\Models\Category::orderBy('name')->get(['name']);
+        $faculties = \App\Models\Faculty::orderBy('name')->get(['code', 'name']);
+
         $bookmarks = Bookmark::with([
             'event.category',
             'event.faculty'
         ])
-        ->where('user_id', Auth::id())
-        ->latest()
-        ->get();
+            ->where('user_id', Auth::id())
+            ->latest()
+            ->get();
 
         $events = $bookmarks
             ->filter(fn ($bookmark) => $bookmark->event !== null)
@@ -54,12 +53,9 @@ class SavedEventController extends Controller
             })
             ->values();
 
-        return view('saved-events', compact('events'));
+        return view('saved-events', compact('events', 'categories', 'faculties'));
     }
 
-    /**
-     * Menyimpan event ke daftar bookmark pengguna.
-     */
     public function store(Request $request, Event $event)
     {
         $bookmark = Bookmark::where('user_id', Auth::id())
@@ -81,10 +77,6 @@ class SavedEventController extends Controller
         ]);
     }
 
-    /**
-     * Menghapus bookmark milik pengguna.
-     * Event aslinya tidak ikut terhapus.
-     */
     public function destroy(Event $event)
     {
         $bookmark = Bookmark::where('user_id', Auth::id())
@@ -107,9 +99,6 @@ class SavedEventController extends Controller
         ]);
     }
 
-    /**
-     * Menyimpan atau memperbarui catatan pribadi.
-     */
     public function updateNote(Request $request, Event $event)
     {
         $validated = $request->validate([

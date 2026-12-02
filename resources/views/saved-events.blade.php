@@ -1,4 +1,3 @@
-
 @extends('layouts.member')
 
 @section('title', 'Event Tersimpan')
@@ -10,7 +9,6 @@
 @section('content')
 <div class="app-shell saved-events-page">
 
-    <!-- DAFTAR EVENT TERSIMPAN -->
     <section id="listView" class="view">
         <div class="page-heading">
             <div>
@@ -35,17 +33,21 @@
             </label>
 
             <select id="categoryFilter" class="filter-select">
-                <option value="all">Kategori</option>
-                <option value="Workshop">Workshop</option>
-                <option value="Kompetisi">Kompetisi</option>
-                <option value="Seminar">Seminar</option>
+                <option value="all">Semua Kategori</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->name }}">
+                        {{ $category->name }}
+                    </option>
+                @endforeach
             </select>
 
             <select id="facultyFilter" class="filter-select">
-                <option value="all">Fakultas</option>
-                <option value="FILKOM">FILKOM</option>
-                <option value="FEB">FEB</option>
-                <option value="FISIP">FISIP</option>
+                <option value="all">Semua Fakultas</option>
+                @foreach ($faculties as $faculty)
+                    <option value="{{ $faculty->code ?: $faculty->name }}">
+                        {{ $faculty->name }}
+                    </option>
+                @endforeach
             </select>
 
             <select id="formatFilter" class="filter-select">
@@ -70,7 +72,6 @@
         </div>
     </section>
 
-    <!-- TAMPILAN KETIKA DAFTAR KOSONG -->
     <section id="emptyView" class="view empty-view hidden">
         <div class="page-heading">
             <div>
@@ -103,7 +104,6 @@
         </div>
     </section>
 
-    <!-- DETAIL EVENT -->
     <section id="detailView" class="view detail-view hidden">
         <a class="back-link" href="{{ route('saved-events') }}">
             ← <span>Kembali ke Event Tersimpan</span>
@@ -112,7 +112,6 @@
         <div id="detailContent"></div>
     </section>
 
-    <!-- EDIT CATATAN PRIBADI -->
     <section id="noteView" class="view note-view hidden">
         <a class="back-link" id="noteBack" href="{{ route('saved-events') }}">
             ← <span>Kembali ke Detail Event</span>
@@ -165,7 +164,6 @@
         </div>
     </section>
 
-    <!-- MODAL KONFIRMASI HAPUS -->
     <div
         class="modal-backdrop hidden"
         id="removeModal"

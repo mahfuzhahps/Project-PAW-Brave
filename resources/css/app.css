@@ -2187,3 +2187,235 @@ select {
         padding: 22px;
     }
 }
+
+/* ==========================================
+   BRAVE EVENT ACTIONS — ALL SCREEN SIZES
+========================================== */
+
+.brave-event-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.brave-event-actions .brave-event-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.brave-bookmark-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--brave-blue);
+    border-radius: 14px;
+    background: #EAF3FA;
+    color: var(--brave-blue);
+    font-family: "Segoe UI Symbol", sans-serif;
+    font-size: 27px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.brave-bookmark-button:hover {
+    background: #DCECF9;
+    transform: scale(1.05);
+}
+
+.brave-bookmark-button.saved {
+    background: #EAF3FA;
+    color: var(--brave-blue);
+}
+
+.brave-bookmark-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.brave-bookmark-button:focus-visible {
+    outline: 2px solid var(--brave-blue);
+    outline-offset: 3px;
+}
+
+.saved-events-page .event-description {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.saved-events-page .event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.saved-events-page .event-meta span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.saved-events-page .meta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.saved-events-page .event-price {
+    font-size: 11px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+
+.saved-events-page .personal-note {
+    margin-top: 5px;
+    padding: 12px;
+    background: #FFF7ED;
+    border: 1px solid #FDE8CE;
+    border-radius: 8px;
+}
+
+.saved-events-page .personal-note-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted-2);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.saved-events-page .personal-note p {
+    margin: 0;
+    color: #526174;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.saved-events-page .card-bottom {
+    margin-top: 10px;
+    padding-top: 9px;
+}
+
+.saved-events-page .card-bottom button {
+    font-size: 10px;
+}
+
+@media (max-width: 760px) {
+    .saved-events-page .event-description {
+        font-size: 10px;
+    }
+
+    .saved-events-page .event-meta {
+        font-size: 10px;
+    }
+
+    .saved-events-page .personal-note {
+        padding: 10px;
+    }
+}
+
+.saved-events-page .meta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.saved-events-page .meta-icon svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.saved-events-page .event-price {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 27px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+
+.saved-events-page .note-preview.is-empty {
+    display: block;
+    min-height: 76px;
+    padding: 16px;
+    color: #718096;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.saved-events-page .note-preview.is-empty .empty-note-text {
+    display: inline-block;
+    width: max-content;
+    margin: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .saved-events-page .event-card {
+        height: auto;
+        min-height: 145px;
+        align-items: stretch;
+    }
+
+    .saved-events-page .event-poster {
+        height: 100%;
+        min-height: 145px;
+    }
+
+    .saved-events-page .event-card-body {
+        min-width: 0;
+        overflow: visible;
+        padding: 10px;
+    }
+
+    .saved-events-page .event-price {
+        align-self: flex-start;
+        margin-top: 3px;
+    }
+}

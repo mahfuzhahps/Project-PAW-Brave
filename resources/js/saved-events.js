@@ -2,14 +2,13 @@ const config = window.savedEventsConfig || {};
 
 const baseUrl = config.baseUrl || '/event-tersimpan';
 
-// Mengambil data event tersimpan dari Laravel.
 let events = (config.events || []).map(event => ({
     ...event,
     format: ({
         luring: 'Offline',
         daring: 'Online',
         hybrid: 'Hybrid',
-    })[event.format] || event.format,
+    })[String(event.format || '').toLowerCase()] || event.format,
     posterTitle: event.title,
     posterSub: 'UNIVERSITAS BRAWIJAYA',
     poster: '',
@@ -20,10 +19,8 @@ let events = (config.events || []).map(event => ({
 let removeTarget = null;
 let activeEvent = null;
 
-// Fungsi singkat untuk memilih elemen HTML.
 const $ = (selector) => document.querySelector(selector);
 
-// Mengamankan teks sebelum dimasukkan ke HTML.
 const escapeHtml = (value = '') =>
     String(value).replace(/[&<>"']/g, c => ({
         '&': '&amp;',
@@ -33,12 +30,11 @@ const escapeHtml = (value = '') =>
         "'": '&#39;'
     }[c]));
 
-// Membuat isi poster event.
 const posterMarkup = (event, detail = false) => `
     <div class="poster-design"></div>
     <div class="poster-label">BRAVE • CAMPUS EVENT</div>
     <div class="poster-title">
-        ${escapeHtml(event.posterTitle || event.title).replace(/\\n/g, '<br>')}
+        ${escapeHtml(event.posterTitle || event.title).replace(/\n/g, '<br>')}
         <small>${escapeHtml(event.posterSub || 'UNIVERSITAS BRAWIJAYA')}</small>
     </div>
     <div class="poster-footer">
@@ -47,8 +43,6 @@ const posterMarkup = (event, detail = false) => `
     </div>
 `;
 
-
-// Mengirim request ke Laravel.
 async function sendRequest(url, method, data = null) {
     const options = {
         method,
@@ -73,12 +67,10 @@ async function sendRequest(url, method, data = null) {
     return result;
 }
 
-// Mencari event berdasarkan ID.
 function getEvent(id) {
     return events.find(e => e.id === Number(id));
 }
 
-// Mengatur halaman mana yang sedang ditampilkan.
 function setView(name) {
     document.querySelectorAll('.view').forEach(v => {
         v.classList.add('hidden');
@@ -91,7 +83,6 @@ function setView(name) {
     }
 }
 
-// Menampilkan notifikasi singkat.
 function showToast(message) {
     const toast = $('#toast');
 
@@ -105,7 +96,6 @@ function showToast(message) {
     }, 2500);
 }
 
-// Mengubah URL dan menampilkan halaman sesuai tujuan.
 function route(view = 'list', id = '') {
     const url = new URL(baseUrl, window.location.origin);
 
@@ -121,7 +111,6 @@ function route(view = 'list', id = '') {
     renderRoute();
 }
 
-// Membuat satu kartu event.
 function renderCard(e) {
     const faculty = e.faculty || '-';
     const price = e.price || 'Gratis';
@@ -138,7 +127,7 @@ function renderCard(e) {
                 <div class="poster-label">BRAVE CAMPUS EVENT</div>
 
                 <div class="poster-title">
-                    ${escapeHtml(e.posterTitle || e.title).replace(/\\n/g, '<br>')}
+                    ${escapeHtml(e.posterTitle || e.title).replace(/\n/g, '<br>')}
                 </div>
 
                 <div class="poster-footer">
@@ -157,12 +146,21 @@ function renderCard(e) {
 
                 <div class="event-meta">
                     <span>
-                        <b class="meta-icon">▦</b>
+                        <b class="meta-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                                <path d="M16 3v4M8 3v4M3 10h18"></path>
+                            </svg>
+                        </b>
                         ${escapeHtml(e.dateLabel)} · ${escapeHtml(e.time)}
                     </span>
-
                     <span>
-                        <b class="meta-icon">⌖</b>
+                        <b class="meta-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                        </b>
                         ${escapeHtml(e.location)}
                     </span>
                 </div>
@@ -194,8 +192,6 @@ function renderCard(e) {
     `;
 }
 
-// Menampilkan daftar event, sekaligus menjalankan pencarian,
-// filter kategori, filter format, dan pengurutan.
 function renderList() {
     const query = ($('#searchInput')?.value || '').trim().toLowerCase();
     const cat = $('#categoryFilter')?.value || 'all';
@@ -207,7 +203,8 @@ function renderList() {
             cat === 'all' || e.category === cat;
 
         const matchesFaculty =
-            faculty === 'all' || e.faculty === faculty;
+            faculty === 'all' ||
+            e.faculty === faculty;
 
         const matchesFormat =
             format === 'all' ||
@@ -246,7 +243,6 @@ function renderList() {
     }
 }
 
-// Menampilkan detail event yang dipilih.
 function renderDetail(id) {
     const e = getEvent(id);
 
@@ -321,10 +317,12 @@ function renderDetail(id) {
 
                 <p>Hanya kamu yang dapat melihat catatan ini.</p>
 
-                <div class="note-preview">
+                <div class="note-preview ${e.note ? '' : 'is-empty'}">
                     ${e.note
                         ? escapeHtml(e.note)
-                        : 'Belum ada catatan. Tambahkan catatan untuk mengingat hal penting terkait event ini.'
+                        : `<p class="empty-note-text">
+                            Belum ada catatan. Tambahkan catatan agar informasi penting terkait event ini tidak terlupakan.
+                        </p>`
                     }
                 </div>
 
@@ -341,7 +339,6 @@ function renderDetail(id) {
     $('#editNoteIcon').addEventListener('click', () => route('note', e.id));
 }
 
-// Menyiapkan halaman catatan pribadi.
 function renderNote(id) {
     const e = getEvent(id);
 
@@ -373,7 +370,6 @@ function renderNote(id) {
     };
 }
 
-// Menentukan halaman berdasarkan URL.
 function renderRoute() {
     const params = new URLSearchParams(location.search);
     const view = params.get('view') || 'list';
@@ -400,7 +396,6 @@ function renderRoute() {
     renderList();
 }
 
-// Membuka modal konfirmasi hapus.
 function openRemove(id) {
     removeTarget = Number(id);
 
@@ -412,13 +407,11 @@ function openRemove(id) {
     $('#removeModal').classList.remove('hidden');
 }
 
-// Menutup modal konfirmasi hapus.
 function closeRemove() {
     $('#removeModal').classList.add('hidden');
     removeTarget = null;
 }
 
-// Menangani klik pada kartu, tombol hapus, dan tombol detail.
 document.addEventListener('click', (ev) => {
     const remove = ev.target.closest('[data-remove]');
 
@@ -429,7 +422,6 @@ document.addEventListener('click', (ev) => {
     }
 
     const detail = ev.target.closest('[data-detail]');
-
     const noteButton = ev.target.closest('[data-note]');
 
     if (noteButton) {
@@ -455,7 +447,6 @@ document.addEventListener('click', (ev) => {
     }
 });
 
-// Mendukung navigasi keyboard dan tombol Escape.
 document.addEventListener('keydown', (ev) => {
     const card = ev.target.closest?.('[data-event-id]');
 
@@ -469,9 +460,6 @@ document.addEventListener('keydown', (ev) => {
     }
 });
 
-// Menghapus event setelah pengguna menekan tombol konfirmasi.
-
-// Menghapus bookmark melalui Laravel.
 $('#confirmRemove').addEventListener('click', async () => {
     if (removeTarget === null) return;
 
@@ -505,24 +493,17 @@ $('#confirmRemove').addEventListener('click', async () => {
     }
 });
 
-
-// Mengaktifkan pencarian langsung saat pengguna mengetik.
 $('#searchInput').addEventListener('input', renderList);
 
-// Mengaktifkan filter dan pengurutan.
 ['categoryFilter', 'facultyFilter', 'formatFilter'].forEach(id => {
     $('#' + id).addEventListener('change', renderList);
 });
 
-// Memperbarui penghitung karakter catatan.
 $('#noteTextarea').addEventListener('input', () => {
     $('#charCount').textContent =
         `${$('#noteTextarea').value.length}/1000`;
 });
 
-// Menyimpan catatan pribadi.
-
-// Menyimpan catatan pribadi melalui Laravel.
 $('#saveNote').addEventListener('click', async () => {
     if (!activeEvent) return;
 
@@ -556,7 +537,6 @@ $('#saveNote').addEventListener('click', async () => {
     }
 });
 
-// Membatalkan perubahan catatan.
 $('#cancelNote').addEventListener('click', () => {
     if (activeEvent) {
         route('detail', activeEvent.id);
@@ -565,9 +545,6 @@ $('#cancelNote').addEventListener('click', () => {
     }
 });
 
-// Menangani tombol Back dan Forward browser.
 window.addEventListener('popstate', renderRoute);
 
-// Menampilkan halaman sesuai URL saat pertama kali dibuka.
 renderRoute();
-

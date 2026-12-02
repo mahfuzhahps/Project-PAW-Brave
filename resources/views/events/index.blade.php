@@ -1,3 +1,4 @@
+
 @extends('layouts.member')
 
 @section('title', 'Jelajah Event')
@@ -142,23 +143,28 @@
                                     </a>
 
                                     @auth
-                                        @if (auth()->user()->hasRole('mahasiswa'))
+                                        @if (auth()->user()->role === 'mahasiswa')
                                             <button
                                                 type="button"
                                                 class="brave-bookmark-button {{ $event->is_bookmarked ? 'saved' : '' }}"
                                                 data-bookmark-button
                                                 data-event-id="{{ $event->id }}"
                                                 data-saved="{{ $event->is_bookmarked ? 'true' : 'false' }}"
+                                                aria-label="{{ $event->is_bookmarked ? 'Hapus dari tersimpan' : 'Simpan event' }}"
+                                                aria-pressed="{{ $event->is_bookmarked ? 'true' : 'false' }}"
+                                                title="{{ $event->is_bookmarked ? 'Hapus dari tersimpan' : 'Simpan event' }}"
                                             >
-                                                {{ $event->is_bookmarked ? 'Tersimpan' : 'Simpan Event' }}
+                                                <span aria-hidden="true">{{ $event->is_bookmarked ? '♥' : '♡' }}</span>
                                             </button>
                                         @endif
                                     @else
                                         <a
                                             href="{{ route('login') }}"
                                             class="brave-bookmark-button"
+                                            aria-label="Login untuk menyimpan event"
+                                            title="Login untuk menyimpan event"
                                         >
-                                            Simpan Event
+                                            <span aria-hidden="true">♡</span>
                                         </a>
                                     @endauth
                                 </div>

@@ -26,11 +26,11 @@
 
         <section class="br-right-panel" aria-label="Formulir reset password">
             <nav class="br-top-navigation" aria-label="Navigasi halaman">
-                <a class="br-top-link" href="{{ route('home') }}">
+                <a class="br-top-link" href="{{ route('events.index') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m14.5 18-6-6 6-6"></path>
                     </svg>
-                    <span>Kembali ke Beranda</span>
+                    <span>Kembali ke Jelajah Event</span>
                 </a>
 
                 <span class="br-top-link">Atur Ulang Password</span>

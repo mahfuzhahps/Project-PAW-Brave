@@ -91,11 +91,11 @@
 
         <section class="br-right-panel" aria-label="Formulir pendaftaran">
             <nav class="br-top-navigation" aria-label="Navigasi halaman">
-                <a class="br-top-link" href="{{ route('home') }}">
+                <a class="br-top-link" href="{{ route('events.index') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m14.5 18-6-6 6-6"></path>
                     </svg>
-                    <span>Kembali ke Beranda</span>
+                    <span>Kembali ke Jelajah Event</span>
                 </a>
                 <span class="br-top-link" aria-label="Halaman pendaftaran">Buat Akun BRAVE</span>
             </nav>
@@ -359,9 +359,9 @@
                 </svg>
             </div>
             <h2 id="success-title">Registrasi Berhasil!</h2>
-            <p id="success-description">Akun BRAVE kamu sudah berhasil dibuat. Sekarang kamu dapat melanjutkan ke halaman beranda.</p>
-            <a class="br-success-modal-button" id="success-continue" href="{{ route('home') }}">
-                <span>Masuk ke Beranda</span>
+            <p id="success-description">Akun BRAVE kamu sudah berhasil dibuat. Sekarang kamu dapat melanjutkan menjelajahi event.</p>
+            <a class="br-success-modal-button" id="success-continue" href="{{ route('events.index') }}">
+                <span>Masuk ke Jelajah Event</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6"></path>
                 </svg>
