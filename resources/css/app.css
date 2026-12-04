@@ -788,7 +788,7 @@ button {
     color: var(--ink);
 }
 
-.event-organizer {
+.event-card .event-organizer {
     font-size: 10px;
     color: var(--muted-2);
     margin-bottom: 14px;
