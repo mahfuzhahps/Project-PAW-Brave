@@ -4,14 +4,13 @@ const baseUrl = config.baseUrl || '/event-tersimpan';
 
 let events = (config.events || []).map(event => ({
     ...event,
+
     format: ({
         luring: 'Offline',
         daring: 'Online',
         hybrid: 'Hybrid',
     })[String(event.format || '').toLowerCase()] || event.format,
-    posterTitle: event.title,
-    posterSub: 'UNIVERSITAS BRAWIJAYA',
-    poster: '',
+
     savedAt: event.bookmark_id,
     note: event.note || '',
 }));
@@ -112,81 +111,118 @@ function route(view = 'list', id = '') {
 }
 
 function renderCard(e) {
-    const faculty = e.faculty || '-';
-    const price = e.price || 'Gratis';
+    const formatLabel = ({
+        luring: 'Luring',
+        daring: 'Daring',
+        hybrid: 'Hybrid',
+        offline: 'Luring',
+        online: 'Daring',
+    })[String(e.format || '').toLowerCase()] || e.format || '-';
+
+    // Mengambil poster asli dari database
+    const poster = e.poster_url
+        ? `<img src="${escapeHtml(e.poster_url)}"
+                alt="Poster ${escapeHtml(e.title)}"
+                loading="lazy">`
+        : '';
+
+    // Menampilkan harga event
+    const feeLabel = e.price === 'Gratis'
+        ? 'Gratis'
+        : (e.price_amount
+            ? `Rp${Number(e.price_amount).toLocaleString('id-ID')}`
+            : 'Berbayar');
 
     return `
         <article
-            class="event-card"
+            class="brave-event-card saved-event-card"
             data-event-id="${e.id}"
-            tabindex="0"
-            role="button"
-            aria-label="Lihat detail ${escapeHtml(e.title)}"
         >
-            <div class="event-poster ${e.poster}">
-                <div class="poster-label">BRAVE CAMPUS EVENT</div>
-
-                <div class="poster-title">
-                    ${escapeHtml(e.posterTitle || e.title).replace(/\n/g, '<br>')}
-                </div>
-
-                <div class="poster-footer">
-                    UNIVERSITAS BRAWIJAYA
-                </div>
+            <div class="brave-event-poster">
+                ${poster}
             </div>
 
-            <div class="event-card-body">
+            <div class="brave-event-content">
+
+                <span class="brave-event-category">
+                    ${escapeHtml(e.category || 'Tanpa Kategori')}
+                </span>
+
                 <h3>${escapeHtml(e.title)}</h3>
 
-                <div class="event-description">
-                    ${escapeHtml(e.category)}
-                    · ${escapeHtml(faculty)}
-                    · ${escapeHtml(e.format === 'Offline' ? 'Luring' : e.format === 'Online' ? 'Daring' : e.format)}
+                <div class="saved-event-subtitle">
+                    ${escapeHtml(e.faculty || '-')}
+                    ·
+                    ${escapeHtml(formatLabel)}
                 </div>
 
-                <div class="event-meta">
+                <div class="brave-event-meta">
                     <span>
-                        <b class="meta-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-                                <path d="M16 3v4M8 3v4M3 10h18"></path>
-                            </svg>
-                        </b>
-                        ${escapeHtml(e.dateLabel)} · ${escapeHtml(e.time)}
+                        📅 ${escapeHtml(e.dateLabel || '-')}
+                        · ${escapeHtml(e.time || '')}
                     </span>
+
                     <span>
-                        <b class="meta-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                <circle cx="12" cy="10" r="2.5"></circle>
-                            </svg>
-                        </b>
-                        ${escapeHtml(e.location)}
+                        📍 ${escapeHtml(e.location || '-')}
+                    </span>
+
+                    <span>
+                        💰 ${escapeHtml(feeLabel)}
                     </span>
                 </div>
 
-                <div class="event-price">
-                    ${escapeHtml(price)}
-                </div>
+                <div class="saved-event-note">
+                    <strong>Catatan pribadi</strong>
 
-                <div class="personal-note">
-                    <span class="personal-note-label">CATATAN PRIBADI</span>
                     <p>
                         ${e.note
                             ? escapeHtml(e.note)
-                            : 'Belum ada catatan pribadi.'}
+                            : 'Belum ada catatan pribadi.'
+                        }
                     </p>
                 </div>
 
-                <div class="card-bottom">
-                    <button data-note="${e.id}">
+                <div class="brave-event-actions saved-event-actions">
+
+                    <button
+                        type="button"
+                        class="brave-event-link"
+                        data-detail="${e.id}"
+                    >
+                        Lihat Detail Event
+                    </button>
+
+                    <button
+                        type="button"
+                        class="brave-bookmark-button saved"
+                        data-remove="${e.id}"
+                        aria-label="Hapus dari tersimpan"
+                        title="Hapus dari tersimpan"
+                    >
+                        ♥
+                    </button>
+
+                </div>
+
+                <div class="saved-event-note-actions">
+
+                    <button
+                        type="button"
+                        data-note="${e.id}"
+                    >
                         Ubah catatan
                     </button>
 
-                    <button class="delete-link" data-remove="${e.id}">
+                    <button
+                        type="button"
+                        class="delete-link"
+                        data-remove="${e.id}"
+                    >
                         Hapus dari tersimpan
                     </button>
+
                 </div>
+
             </div>
         </article>
     `;
@@ -253,90 +289,204 @@ function renderDetail(id) {
 
     activeEvent = e;
 
+    const formatLabel = ({
+        luring: 'Luring',
+        daring: 'Daring',
+        hybrid: 'Hybrid',
+        offline: 'Luring',
+        online: 'Daring',
+    })[String(e.format || '').toLowerCase()] || e.format || '-';
+
+    const feeLabel = e.price === 'Gratis'
+        ? 'Gratis'
+        : (e.price_amount
+            ? `Rp${Number(e.price_amount).toLocaleString('id-ID')}`
+            : 'Berbayar');
+
+    // Poster asli event
+    const poster = e.poster_url
+        ? `
+            <img
+                class="saved-detail-poster-image"
+                src="${escapeHtml(e.poster_url)}"
+                alt="Poster ${escapeHtml(e.title)}"
+            >
+        `
+        : `
+            <div class="saved-detail-poster-placeholder">
+                Poster event belum tersedia
+            </div>
+        `;
+
+    // Tombol pendaftaran hanya muncul jika URL tersedia
+    const registrationAction = e.registration_url
+        ? `
+            <a
+                class="brave-button saved-register-button"
+                href="${escapeHtml(e.registration_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Daftar event ↗
+            </a>
+        `
+        : '';
+
+    // Link pertemuan daring jika tersedia
+    const meetingAction = e.meeting_url
+        ? `
+            <a
+                class="brave-event-link"
+                href="${escapeHtml(e.meeting_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Buka tautan pertemuan ↗
+            </a>
+        `
+        : '';
+
     $('#detailContent').innerHTML = `
-        <div class="detail-hero">
-            <div class="detail-poster ${e.poster}">
-                ${posterMarkup(e, true)}
+        <article class="brave-detail saved-event-detail">
+
+            <div class="saved-detail-top">
+
+                <div class="saved-detail-poster">
+                    ${poster}
+                </div>
+
+                <div class="saved-detail-summary">
+
+                    <div class="saved-detail-badges">
+
+                        <span class="brave-event-category">
+                            ${escapeHtml(e.category || 'Tanpa Kategori')}
+                        </span>
+
+                        <span class="saved-status-chip">
+                            ♥ Tersimpan
+                        </span>
+
+                    </div>
+
+                    <h1>${escapeHtml(e.title)}</h1>
+
+                    <p class="saved-detail-organizer">
+                        Diselenggarakan oleh
+                        <strong>
+                            ${escapeHtml(e.organizer || '-')}
+                        </strong>
+                    </p>
+
+                    <div class="brave-event-meta saved-detail-meta">
+
+                        <span>
+                            🏛️ ${escapeHtml(e.faculty || '-')}
+                            · ${escapeHtml(formatLabel)}
+                        </span>
+
+                        <span>
+                            📅 ${escapeHtml(e.dateLabel || '-')}
+                            · ${escapeHtml(e.time || '')}
+                        </span>
+
+                        <span>
+                            📍 ${escapeHtml(e.location || '-')}
+                        </span>
+
+                        <span>
+                            💰 ${escapeHtml(feeLabel)}
+                        </span>
+
+                    </div>
+
+                    <div class="saved-detail-actions">
+
+                        ${registrationAction}
+
+                        ${meetingAction}
+
+                        <button
+                            class="brave-bookmark-button saved"
+                            id="detailRemove"
+                            type="button"
+                        >
+                            ♥ Hapus dari tersimpan
+                        </button>
+
+                        <button
+                            class="brave-event-link"
+                            id="openNote"
+                            type="button"
+                        >
+                            ${e.note
+                                ? 'Edit catatan pribadi'
+                                : 'Tambah catatan pribadi'
+                            }
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="detail-summary">
-                <div class="detail-chip-row">
-                    <span class="saved-chip">♥ Tersimpan</span>
-                    <span class="detail-category">
-                        ${escapeHtml(e.category)} · ${escapeHtml(e.format)}
-                    </span>
-                </div>
+            <section class="saved-detail-description">
 
-                <h1>${escapeHtml(e.title)}</h1>
-
-                <div class="organizer">
-                    Diselenggarakan oleh
-                    <b>${escapeHtml(e.organizer)}</b>
-                </div>
-
-                <div class="detail-facts">
-                    <span>
-                        ▦ ${escapeHtml(e.dateLabel)} · ${escapeHtml(e.time)}
-                    </span>
-                    <span>
-                        ⌖ ${escapeHtml(e.location)}
-                    </span>
-                </div>
-
-                <div class="detail-actions">
-                    <button class="btn btn-secondary" id="detailRemove">
-                        ♡ Hapus Simpanan
-                    </button>
-
-                    <button class="btn btn-primary" id="openNote">
-                        ✎ ${e.note ? 'Edit Catatan' : 'Tambah Catatan'}
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="detail-lower">
-            <section class="info-panel">
                 <h2>Tentang Event</h2>
 
-                <p>${escapeHtml(e.description)}</p>
+                <p>
+                    ${escapeHtml(
+                        e.description || 'Belum ada deskripsi event.'
+                    )}
+                </p>
 
-                <div class="panel-divider"></div>
-
-                <div class="organizer-label">PENYELENGGARA</div>
-                <div class="organizer-name">
-                    ${escapeHtml(e.organizer)}
-                </div>
             </section>
 
-            <section class="private-note-panel">
-                <div class="note-panel-heading">
+            <section class="saved-detail-private-note">
+
+                <div>
                     <h2>Catatan Pribadi</h2>
-                    <button id="editNoteIcon" aria-label="Edit catatan">✎</button>
+
+                    <p>
+                        Catatan ini hanya dapat dilihat olehmu.
+                    </p>
                 </div>
 
-                <p>Hanya kamu yang dapat melihat catatan ini.</p>
-
-                <div class="note-preview ${e.note ? '' : 'is-empty'}">
+                <div class="saved-detail-note-content">
                     ${e.note
                         ? escapeHtml(e.note)
-                        : `<p class="empty-note-text">
-                            Belum ada catatan. Tambahkan catatan agar informasi penting terkait event ini tidak terlupakan.
-                        </p>`
+                        : 'Belum ada catatan pribadi.'
                     }
                 </div>
 
-                <button class="btn btn-secondary" id="noteAction">
-                    ${e.note ? 'Edit Catatan' : 'Tambah Catatan'} →
+                <button
+                    class="brave-event-link"
+                    id="noteAction"
+                    type="button"
+                >
+                    ${e.note
+                        ? 'Ubah catatan'
+                        : 'Tambah catatan'
+                    }
                 </button>
+
             </section>
-        </div>
+
+        </article>
     `;
 
-    $('#detailRemove').addEventListener('click', () => openRemove(e.id));
-    $('#openNote').addEventListener('click', () => route('note', e.id));
-    $('#noteAction').addEventListener('click', () => route('note', e.id));
-    $('#editNoteIcon').addEventListener('click', () => route('note', e.id));
+    $('#detailRemove').addEventListener('click', () => {
+        openRemove(e.id);
+    });
+
+    $('#openNote').addEventListener('click', () => {
+        route('note', e.id);
+    });
+
+    $('#noteAction').addEventListener('click', () => {
+        route('note', e.id);
+    });
 }
 
 function renderNote(id) {
@@ -350,7 +500,12 @@ function renderNote(id) {
     activeEvent = e;
 
     $('#noteEventContext').innerHTML = `
-        <div class="context-thumb ${e.poster}"></div>
+        <div class="context-thumb">
+            ${e.poster_url
+                ? `<img src="${escapeHtml(e.poster_url)}" alt="">`
+                : ""
+            }
+        </div>
         <div>
             <b>${escapeHtml(e.title)}</b>
             <small>

@@ -64,7 +64,7 @@
             </span>
         </div>
 
-        <div class="event-grid" id="eventGrid"></div>
+        <div class="brave-event-grid" id="eventGrid"></div>
 
         <div class="privacy-note">
             <span>♧</span>

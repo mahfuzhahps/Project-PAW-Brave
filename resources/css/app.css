@@ -2419,3 +2419,321 @@ select {
         margin-top: 3px;
     }
 }
+
+
+/* ==========================================
+   SAVED EVENTS — reuse Jelajah Event components
+========================================== */
+
+.saved-events-page .brave-event-grid {
+    align-items: stretch;
+}
+
+.saved-events-page .saved-event-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.saved-events-page .saved-event-card .brave-event-poster {
+    height: 190px;
+    flex: 0 0 190px;
+}
+
+.saved-events-page .saved-event-card .brave-event-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.saved-events-page .saved-event-card .brave-event-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.saved-event-subtitle {
+    color: var(--brave-text);
+    font-size: 13px;
+    margin-top: -4px;
+}
+
+.saved-events-page .saved-event-note {
+    padding: 11px 12px;
+    margin: 0 0 16px;
+    border: 1px solid var(--brave-border);
+    border-radius: 8px;
+    background: #F6F8FB;
+}
+
+.saved-event-note strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--brave-navy);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.saved-event-note p {
+    margin: 0;
+    color: var(--brave-text);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.saved-event-actions {
+    margin-top: auto;
+}
+
+.saved-event-actions .brave-event-link,
+.saved-event-note-actions button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.saved-event-actions .brave-event-link {
+    background: white;
+}
+
+.saved-event-actions .brave-bookmark-button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+}
+
+.saved-event-note-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.saved-event-note-actions button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--brave-blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.saved-event-note-actions .delete-link {
+    color: #B42332;
+}
+
+/* DETAIL EVENT */
+
+.saved-event-detail {
+    max-width: 1000px;
+}
+
+.saved-detail-top {
+    display: grid;
+    grid-template-columns: minmax(240px, 36%) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.saved-detail-poster {
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #EAF0F6;
+}
+
+.saved-detail-poster-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-width: none !important;
+    object-fit: cover;
+}
+
+.saved-detail-poster-placeholder {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: #5F6B7A;
+    text-align: center;
+    font-size: 14px;
+}
+
+.saved-detail-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.saved-status-chip {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: #2F6DAE;
+    background: #EAF0F7;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.saved-detail-summary h1 {
+    margin: 0 0 10px;
+    color: var(--brave-navy);
+    font-size: 28px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.saved-detail-organizer {
+    margin: 0 0 15px;
+    color: #5F6B7A;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.saved-detail-meta {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.saved-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.saved-detail-actions .brave-event-link,
+.saved-detail-actions .brave-button,
+.saved-detail-actions .brave-bookmark-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.saved-detail-actions .brave-button {
+    background: var(--brave-blue);
+    color: #fff;
+    border: 1px solid var(--brave-blue);
+    text-decoration: none;
+}
+
+.saved-detail-actions .brave-bookmark-button {
+    width: auto;
+    height: auto;
+    background: #EAF0F7;
+    color: var(--brave-blue);
+    border: 1px solid #D8E1EB;
+    box-shadow: none;
+}
+
+.saved-detail-description,
+.saved-detail-private-note {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--brave-border);
+}
+
+.saved-detail-description h2,
+.saved-detail-private-note h2 {
+    margin: 0 0 12px;
+    color: var(--brave-navy);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.saved-detail-description p,
+.saved-detail-private-note > div > p {
+    margin: 0;
+    color: var(--brave-text);
+    font-size: 14px;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+.saved-detail-note-content {
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid var(--brave-border);
+    border-radius: 8px;
+    background: #F6F8FB;
+    color: var(--brave-text);
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.saved-detail-private-note .brave-event-link {
+    display: inline-flex;
+    width: auto;
+    min-width: 150px;
+    cursor: pointer;
+    background: #fff;
+}
+
+/* THUMBNAIL CATATAN */
+
+.context-thumb {
+    overflow: hidden;
+    background: #EAF0F6;
+}
+
+.context-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .saved-detail-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .saved-detail-poster,
+    .saved-detail-poster-image,
+    .saved-detail-poster-placeholder {
+        min-height: 220px;
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 600px) {
+    .saved-events-page .brave-event-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .saved-events-page .saved-event-card .brave-event-poster {
+        height: 190px;
+        flex-basis: 190px;
+    }
+
+    .saved-detail-summary h1 {
+        font-size: 24px;
+    }
+
+    .saved-detail-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .saved-detail-actions > * {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
