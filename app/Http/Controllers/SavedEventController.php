@@ -32,21 +32,38 @@ class SavedEventController extends Controller
                     'bookmark_id' => $bookmark->id,
                     'title' => $event->title,
                     'category' => $event->category?->name ?? '-',
-                    'faculty' => $event->faculty?->code ?? $event->faculty?->name ?? '-',
+                    'faculty' => $event->faculty?->code
+                        ?? $event->faculty?->name
+                        ?? '-',
                     'format' => $event->format,
+
                     'price' => $event->fee_type === 'free'
                         || $event->fee_type === 'gratis'
                         ? 'Gratis'
                         : 'Berbayar',
+
                     'price_amount' => $event->price_amount,
                     'organizer' => $event->organizer,
+
                     'date' => $event->start_at?->format('Y-m-d'),
                     'dateLabel' => $event->start_at?->translatedFormat('l, d F Y'),
                     'time' => $event->start_at?->format('H.i') . ' WIB',
+
                     'location' => $event->location
                         ?? $event->platform
                         ?? '-',
+
                     'poster' => $event->poster_path,
+
+                    // URL gambar poster yang dapat ditampilkan di browser
+                    'poster_url' => $event->poster_path
+                        ? asset('storage/' . ltrim($event->poster_path, '/'))
+                        : null,
+
+                    // Link pendaftaran dan pertemuan
+                    'registration_url' => $event->registration_url,
+                    'meeting_url' => $event->meeting_url,
+
                     'description' => $event->description,
                     'note' => $bookmark->note ?? '',
                 ];
